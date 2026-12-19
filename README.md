@@ -2,6 +2,10 @@
 
 Oefensite voor maatschappijwetenschappen (havo en vwo). Open index.html in een browser. Er zijn geen installatie- of bouwstappen.
 
+## Navigatie
+
+De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. De onderzoeks- en domeinpagina’s zijn voorbereidingen op toekomstige oefeningen en worden als in ontwikkeling gemarkeerd.
+
 ## Inhoud
 
 De vier hoofdconcepten en 23 kernconcepten komen uit de [syllabus MAW vwo 2027, versie 2, bijlage 3, p. 76–78](https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-maatschappijwetenschappen-vwo-2027_versie-2.pdf#page=76). Behoud de letterlijke definities. De sterretjes in data.js markeren invulwoorden. De volgorde bepaalt de lokale voortgang per concept.

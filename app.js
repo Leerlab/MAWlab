@@ -15,13 +15,13 @@ const icon=(i,n=20)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="
 let level=0,topic=0,stats={},queue,pos,miss,current,done
 try{stats=JSON.parse(localStorage.mawSyllabus2027||'{}')}catch{}
 function header(page=0){
-nav.innerHTML='<button class="logo" onclick="home()"><svg width="41" height="42" viewBox="0 0 44 44"><rect x="5" y="6" width="27" height="33" rx="6" fill="#b9a2ff" transform="rotate(-13 18 23)"/><rect x="12" y="5" width="28" height="34" rx="6" fill="#6c45da" transform="rotate(8 26 22)"/><path d="M19 16l13 2m-14 5 9 1.4" stroke="white" stroke-width="3" stroke-linecap="round"/></svg><span>MAW<span>lab</span></span></button>'+[['Kernconcepten','home',0,0],['Paradigma’s','paradigmHome',3,10],['Definities','list',1,1],['Voortgang','progressPage',2,2]].map(([n,fn,id,ic])=>`<button class="${id===page?'active':''}" onclick="${fn}()">${icon(ic)}${n}</button>`).join('')
+nav.innerHTML='<button class="logo" onclick="landing()"><svg width="41" height="42" viewBox="0 0 44 44"><rect x="5" y="6" width="27" height="33" rx="6" fill="#b9a2ff" transform="rotate(-13 18 23)"/><rect x="12" y="5" width="28" height="34" rx="6" fill="#6c45da" transform="rotate(8 26 22)"/><path d="M19 16l13 2m-14 5 9 1.4" stroke="white" stroke-width="3" stroke-linecap="round"/></svg><span>MAW<span>lab</span></span></button>'+[['Home','landing',4,10],['Voortgang','progressPage',2,2]].map(([n,fn,id,ic])=>`<button class="${id===page?'active':''}" ${id===page?'aria-current="page"':''} onclick="${fn}()">${icon(ic)}${n}</button>`).join('')
 window.scrollTo(0,0)}
 const pool=()=>data.filter(d=>!topic||d.group.includes(topic))
-function home(){header();main.innerHTML=`<section class="hero"><div><span class="tag">${icon(3,21)} Maatschappijwetenschappen</span><h1>Kernconcepten oefenen</h1><p>Kies je niveau en onderwerp en oefen in je eigen tempo.</p></div></section><h2>Kies je niveau</h2><section class="grid">${levels.map((n,i)=>`<button class="level" onclick="level=${i};update()"><span class="circle"></span><span class="tile" style="background:${['#e6dcff','#d3f4ea','#ffedc5','#fddfeb'][i]};color:${['#6740d6','#128365','#aa640d','#c14177'][i]}">${icon(4+i,27)}</span><small>Niveau ${i+1}</small><strong>${n}</strong><p>${desc[i]}</p></button>`).join('')}</section><h2>Kies je onderwerp</h2><div class="row wrap">${topics.map((n,i)=>`<button class="pill" onclick="topic=${i};update()">${i?'':icon(10,17)}${n}</button>`).join('')}</div><div class="row actions"><div class="row muted" id="count"></div><button class="start" onclick="start()">${icon(9,17)} Start met oefenen</button></div>`;update()}
+function home(){header();main.innerHTML=`<section class="hero"><div><span class="tag">${icon(3,21)} Maatschappijwetenschappen</span><h1>Kernconcepten oefenen</h1><p>Kies je niveau en onderwerp en oefen in je eigen tempo.</p></div></section><div class="section-links"><button class="secondary-link" onclick="list()">${icon(1,20)} Definities kernconcepten</button></div><h2>Kies je niveau</h2><section class="grid">${levels.map((n,i)=>`<button class="level" onclick="level=${i};update()"><span class="circle"></span><span class="tile" style="background:${['#e6dcff','#d3f4ea','#ffedc5','#fddfeb'][i]};color:${['#6740d6','#128365','#aa640d','#c14177'][i]}">${icon(4+i,27)}</span><small>Niveau ${i+1}</small><strong>${n}</strong><p>${desc[i]}</p></button>`).join('')}</section><h2>Kies je onderwerp</h2><div class="row wrap">${topics.map((n,i)=>`<button class="pill" onclick="topic=${i};update()">${i?'':icon(10,17)}${n}</button>`).join('')}</div><div class="row actions"><div class="row muted" id="count"></div><button class="start" onclick="start()">${icon(9,17)} Start met oefenen</button></div>`;update()}
 function update(){['.level','.pill'].forEach((s,j)=>document.querySelectorAll(s).forEach((b,i)=>{let on=i===(j?topic:level);b.classList.toggle('chosen',on);b.setAttribute('aria-pressed',on);if(!j)b.firstChild.innerHTML=on?icon(8,16):''}))
 $('#count').innerHTML=icon(0)+' '+pool().length+' concepten · Niveau '+(level+1)+' · '+levels[level]}
-function list(){header(1);main.innerHTML='<h1>Definities</h1><p>Bekijk de syllabusdefinities van 4 hoofdconcepten en 23 kernconcepten.</p><h2>Definities kernconcepten</h2><input type="search" aria-label="Zoek een concept" placeholder="Zoek een concept…" oninput="lookup(this.value)"><section id="concept-list"></section><h2>Paradigma’s</h2><p>Overzicht van de vier perspectieven en hun letterlijke syllabusaannames.</p>'+paradigmOverview();lookup('')}
+function list(){header(1);main.innerHTML='<button class="back-link" onclick="home()">← Kernconcepten oefenen</button><h1>Definities kernconcepten</h1><p>Bekijk de syllabusdefinities van 4 hoofdconcepten en 23 kernconcepten.</p><br><input type="search" aria-label="Zoek een concept" placeholder="Zoek een concept…" oninput="lookup(this.value)"><section id="concept-list"></section><h2>Paradigma’s</h2><p>Overzicht van de vier perspectieven en hun letterlijke syllabusaannames.</p>'+paradigmOverview();lookup('')}
 function lookup(q){$('#concept-list').innerHTML=data.filter(d=>d.name.toLowerCase().includes(q.trim().toLowerCase())).map(d=>`<details><summary>${d.name}</summary><small>${d.i<4?'Hoofdconcept':d.group.split('').map(x=>topics[x]).join(' · ')}</small><p>${d.def}</p></details>`).join('')||'<p>Geen concept gevonden.</p>'}
 function progressPage(){header(2);main.innerHTML='<h1>Voortgang</h1><p>Je laatste beoordeling op dit apparaat. De voortgang wordt lokaal bijgehouden.</p><h2>Kernconcepten</h2><p>Niveau 4 toetst de letterlijke tekst.</p>'+levels.map((l,i)=>{let ok=data.filter(d=>stats[i+'-'+d.i]===true),bad=data.filter(d=>stats[i+'-'+d.i]===false);return `<section class="panel"><h3>${i+1}. ${l}</h3><progress max="27" value="${ok.length}"></progress><p>${ok.length} van 27 goed · ${bad.length} herhalen · ${27-ok.length-bad.length} nog te oefenen</p>${bad.length?`<br><p>${bad.map(d=>d.name).join(', ')}</p><button onclick="retry(${i})">Herhaal deze concepten</button>`:''}</section>`}).join('')+paradigmProgressMarkup()}
 function retry(i){level=i;start(data.filter(d=>stats[i+'-'+d.i]===false))}
@@ -56,4 +56,62 @@ function compareText(value,model){
 }
 function finish(ok,review=''){if(done)return;done=true;if(!ok)miss.push(current);$("#score").textContent=(pos+1-miss.length)+" goed";$("progress").value=pos+1;stats[level+'-'+current.i]=ok;try{localStorage.mawSyllabus2027=JSON.stringify(stats)}catch{}
 document.querySelectorAll('form button,form input,textarea').forEach(el=>{el.disabled=true;if(el.id==='check')el.style.display='none';if(+el.dataset.id===current.i)el.classList.add('good')});$('#skip').hidden=true;$('#response').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Goed!':'Nog even oefenen'} · ${current.name}</b><p>${current.def}</p>${review}</div><button class="start" onclick="pos++;question()">${pos+1===queue.length?'Bekijk resultaat':'Volgende vraag'}</button>`;$('#response button').focus()}
-home()
+
+// Main navigation. Existing concept and paradigm rounds keep their original code
+// and localStorage keys; they are independent of these new curriculum pages.
+const menuIcons={
+  book:'M4 5c3-1 6-1 8 1v15c-2-2-5-2-8-1zM20 5c-3-1-6-1-8 1v15c2-2 5-2 8-1z',
+  network:'M12 3v5m0 8v5M3 12h5m8 0h5M8 8l-3-3m11 11 3 3m-3-11 3-3M8 16l-3 3 M8 8h8v8H8z',
+  flask:'M9 3h6m-5 0v7l-6 10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M7 15h10m-5 3h.01',
+  exam:'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-2v7',
+  arrow:'M9 5l7 7-7 7',
+  back:'M15 5l-7 7 7 7'
+};
+function menuIcon(name,size=26){
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${menuIcons[name]}"/></svg>`;
+}
+const homeModules=[
+ {title:'Kernconcepten',summary:'Definities leren, herkennen en uitschrijven.',icon:'book',tone:'blue',action:'home()'},
+ {title:'Paradigma’s',summary:'Maatschappelijke verschijnselen vanuit vier perspectieven bekijken.',icon:'network',tone:'purple',action:'paradigmHome()'},
+ {title:'Onderzoeksvaardigheden',summary:'Onderzoek opzetten, begrijpen en beoordelen.',icon:'flask',tone:'teal',action:'researchHome()'},
+ {title:'Examendomeinen',summary:'Gericht oefenen met de onderwerpen uit de syllabus.',icon:'exam',tone:'amber',action:'examHome()'}
+];
+const examDomains=[
+ {code:'B',name:'Vorming',tone:'blue',summary:'Socialisatie, identiteit en cultuur.',subs:['B1 – Socialisatie','B2 – Politieke socialisatie','B3 – Visies vanuit paradigma’s op (politieke) socialisatie']},
+ {code:'C',name:'Verhouding',tone:'amber',summary:'Ongelijkheid, macht en internationale verhoudingen.',subs:['C1 – Nationale en internationale verhoudingen','C2 – Macht en gezag','C3 – Internationale conflicten en samenwerking','C4 – Machtsverhoudingen','C5 – Buitenlands beleid']},
+ {code:'D',name:'Binding',tone:'green',summary:'Sociale cohesie, instituties en nationale identiteit.',subs:['D1 – Sociale cohesie','D2 – Politieke instituties en representatie/representativiteit','D3 – Politieke bindingen','D4 – Affectieve bindingen','D5 – Overheidsbeleid en politieke standpunten']},
+ {code:'E',name:'Verandering',tone:'purple',summary:'Modernisering en maatschappelijke veranderingsprocessen.',subs:['E1 – Rationalisering, individualisering en institutionalisering','E2 – Staatsvorming, democratisering en globalisering','E3 – Effecten van veranderingen','E4 – Politieke stromingen en veranderingsprocessen']}
+];
+const researchTopics=[
+ 'Onderzoeksvragen en hypothesen','Variabelen en operationaliseren','Onderzoeksmethoden',
+ 'Betrouwbaarheid en validiteit','Steekproeven, representativiteit en generaliseerbaarheid',
+ 'Correlatie en causaliteit','Statistiek en onderzoeksresultaten'
+];
+const backLink=(label,action)=>`<button class="back-link" onclick="${action}">${menuIcon('back',17)} ${label}</button>`;
+function landing(){
+ header(4);
+ document.title='MAWlab · Maatschappijwetenschappen oefenen';
+ main.innerHTML=`<section class="home-heading"><p class="home-subject">Maatschappijwetenschappen</p><h1>Waar wil je mee oefenen?</h1></section>
+ <section class="home-menu" aria-label="Kies een oefenonderdeel">${homeModules.map(m=>`<button class="menu-card tone-${m.tone}" onclick="${m.action}"><span class="menu-symbol">${menuIcon(m.icon,30)}</span><span class="menu-copy"><strong>${m.title}</strong><span>${m.summary}</span></span><span class="menu-arrow">${menuIcon('arrow',21)}</span></button>`).join('')}</section>`;
+}
+function examHome(){
+ header(6);
+ main.innerHTML=`${backLink('Hoofdmenu','landing()')}<section class="home-heading compact-heading"><h1>Examendomeinen</h1><p>Kies het domein dat je wilt oefenen.</p></section>
+ <section class="domain-menu" aria-label="Examendomeinen B tot en met E">${examDomains.map(d=>`<button class="domain-card tone-${d.tone}" onclick="domainHome('${d.code}')"><span class="domain-symbol">${d.code}</span><span class="menu-copy"><strong>${d.name}</strong><span>${d.summary}</span></span><span class="menu-arrow">${menuIcon('arrow',21)}</span></button>`).join('')}</section>
+ <p class="curriculum-note">De huidige indeling volgt de VWO-syllabus 2027. De HAVO-domeinen en de oefeningen worden later uitgewerkt.</p>`;
+}
+function domainHome(code){
+ const d=examDomains.find(x=>x.code===code);
+ if(!d){examHome();return;}
+ header(6);
+ main.innerHTML=`${backLink('Examendomeinen','examHome()')}<section class="home-heading compact-heading"><p class="home-subject">Examendomeinen · VWO</p><h1>Domein ${d.code} – ${d.name}</h1><p>${d.summary}</p></section>
+ <section class="curriculum-list" aria-label="Subdomeinen">${d.subs.map(s=>`<div class="curriculum-row"><strong>${s}</strong></div>`).join('')}</section>
+ <p class="curriculum-note" role="status">De oefeningen voor dit domein zijn nog in ontwikkeling.</p>`;
+}
+function researchHome(){
+ header(5);
+ main.innerHTML=`${backLink('Hoofdmenu','landing()')}<section class="home-heading compact-heading"><h1>Onderzoeksvaardigheden</h1><p>Onderzoek begrijpen, opzetten en beoordelen.</p></section>
+ <section class="curriculum-list" aria-label="Onderzoeksonderwerpen">${researchTopics.map(t=>`<div class="curriculum-row"><strong>${t}</strong></div>`).join('')}</section>
+ <p class="curriculum-note" role="status">De oefeningen voor deze onderwerpen zijn nog in ontwikkeling.</p>`;
+}
+landing()
