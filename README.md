@@ -13,6 +13,6 @@ De vier hoofdconcepten en 23 kernconcepten komen uit de [syllabus MAW vwo 2027, 
 - data.js bevat de concepten en definities.
 - book.svg is de voormalige illustratie (niet meer zichtbaar op de oefensite).
 
-Test na een wijziging de vier niveaus, de begrippenlijst en het herhalen van fouten. Voer met Node.js ook `node --check app.js` en `node --check data.js` uit.
+Test na een wijziging de vier niveaus, de definitiepagina en het herhalen van fouten. Voer met Node.js ook `node --check app.js` en `node --check data.js` uit.
 
 De website kan als statische site vanaf de hoofdmap worden aangeboden. De publicatie staat los van de bestaande privéversie in ChatGPT Sites.
