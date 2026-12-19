@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 224">
+<defs><pattern id="dots" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#b9a6f6"/></pattern></defs>
+<ellipse cx="227" cy="116" rx="162" ry="92" fill="url(#dots)"/>
+<g stroke="#201d43" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M92 68C-9 84 78 200 282 133S392 8 358 38" stroke-width="2" stroke-dasharray="6 7" fill="none"/>
+<g transform="rotate(-8 205 140)">
+<path d="M78 83Q150 66 204 101Q264 64 328 82L332 184Q269 171 215 199Q200 207 189 198Q136 173 76 185Z" fill="#27234e"/>
+<path d="M78 79Q150 63 204 97Q264 60 328 78L332 178Q269 165 215 193Q200 201 189 192Q136 167 76 179Z" fill="#8762ed"/>
+<path d="M85 74Q148 56 204 95Q272 54 322 73L323 169Q265 155 204 190Q147 157 85 169Z" fill="#ded8ff"/>
+<path d="M92 59Q157 52 204 93Q255 54 312 60L314 160Q259 151 204 188Q154 153 91 161Z" fill="#fffdf8"/>
+<path d="M204 93V187" fill="none"/>
+<path d="M111 86Q146 86 182 109M111 102Q146 102 182 124M111 118Q140 118 160 130M225 109Q259 87 292 86M225 125Q259 103 292 102M225 141Q241 130 255 127" fill="none" stroke="#807aa2" stroke-width="3"/>
+<path d="M268 158V191L279 180L290 187V156Z" fill="#ffb747"/>
+</g>
+<path d="M100 67Q82 65 83 46Q84 25 111 19Q150 12 156 36Q161 57 132 64L117 80L116 66Z" fill="#ff9ebc"/>
+<path d="M102 46l1 0m15-3h1m15-3h1" stroke-width="6"/>
+<g transform="translate(296 5) rotate(34)">
+<rect x="0" y="0" rx="6" width="23" height="26" fill="#ff9ebc"/>
+<path d="M0 22H23V100L11 125L0 100Z" fill="#ffce55"/>
+<path d="M0 100L11 125L23 100L12 96Z" fill="#fff1d8"/>
+<path d="M7 115L11 125L16 115Z" fill="#201d43"/>
+<path d="M0 15H23V26H0Z" fill="#ccc0fe"/><path d="M12 27V95"/>
+</g>
+<path id="star" d="M200 12Q202 31 217 33Q202 36 200 54Q196 36 182 33Q197 30 200 12Z" fill="#ffce55"/>
+<use href="#star" transform="translate(200 118) scale(.8)"/>
+<use href="#star" transform="translate(-79 153) scale(.65)"/>
+<path d="M325 50l12-15m-4 26 19-4M66 110l-15-9m14 21-19 2" fill="none"/>
+</g></svg>
