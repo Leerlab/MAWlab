@@ -32,7 +32,7 @@ Onderzoeksvragen en hypothesen: 30 actieve fictieve oefenvragen, verdeeld over h
 
 ## Domein C – C1 Nationale en internationale verhoudingen (vwo)
 
-75 eigen oefenvragen op basis van 9.1–9.2.5 (syllabus MAW vwo 2027, p. 24–26): 48 herkenningsvragen en 27 toepassingsvragen. Negen thema’s: sociale ongelijkheid, vier soorten hulpbronnen, mondiale verhoudingen, vijf theorieën over internationale betrekkingen en theorieën vergelijken. Alle casussen zijn fictief; elk item heeft korte uitleg en open vragen hebben een voorbeeldantwoord met zelfbeoordelingscriteria. Examenniveau bevat nog geen opgaven.
+95 eigen oefenvragen op basis van 9.1–9.2.5 (syllabus MAW vwo 2027, p. 24–26): 60 herkenningsvragen en 35 toepassingsvragen. Tien thema’s: sociale ongelijkheid, vier soorten hulpbronnen, mondiale verhoudingen, vijf theorieën over internationale betrekkingen, theorieën vergelijken en maatschappelijke posities en sociale gelaagdheid. De verdieping 9.1+ behandelt positietoewijzing en -verwerving, stratificatie, mobiliteit, meritocratie en sociale reproductie op basis van D4 (p. 52) en E3 (21.3, p. 63–64). Bestaande vraag-ID’s zijn ongewijzigd. Alle casussen zijn fictief; elk item heeft korte uitleg en open vragen hebben een voorbeeldantwoord met zelfbeoordelingscriteria. Examenniveau bevat nog geen opgaven.
 
 ## Niveaubeleid voor onderzoeksvaardigheden en examendomeinen
 
