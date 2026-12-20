@@ -4,10 +4,10 @@ function applicationUnderlined(text){
  return applicationEscape(text).replace(/\[\[([\s\S]+?)\]\]/g,'<u>$1</u>');
 }
 function applyApplicationSpecs(){
- const banks=[b1Bank,b2Bank,b3Bank,c1Bank,c2Bank];
+ const banks=[b1Bank,b2Bank,b3Bank,c1Bank,c2Bank,c3Bank];
  for(const q of banks.flat()){
   if(q.level!==2)continue;
-  const spec=applicationSpecs[q.id];
+  const spec=applicationSpecs[q.id]||q.applicationDraft;
   if(!spec){console.warn('Nog geen specifieke antwoordstructuur:',q.id);continue}
   q.application=spec;
   if(spec.kind==='lesson'){

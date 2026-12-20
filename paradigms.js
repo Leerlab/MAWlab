@@ -14,7 +14,8 @@ function paradigmOverview(){return `<div class="para-overview">${paradigms.map((
 // Voeg hier bij nieuwe examendomeinen met paradigma-oefeningen een context toe.
 const paradigmContextLinks=[
  {id:'b3',title:'(Politieke) socialisatie',code:'B3',description:'Verklaringen vanuit drie paradigma’s',open:()=>{b3Topic=-1;b3Home()}},
- {id:'c2',title:'Macht en gezag',code:'C2 · 10.2',description:'Vier paradigma’s en toetsbare hypothesen',open:()=>{c2Topic=4;c2Home()}}
+ {id:'c2',title:'Macht en gezag',code:'C2 · 10.2',description:'Vier paradigma’s en toetsbare hypothesen',open:()=>{c2Topic=4;c2Home()}},
+ {id:'c3',title:'Conflicten en samenwerking',code:'C3 · 11.1',description:'Verklaringen vanuit de vier paradigma’s',open:()=>{c3Topic=1;c3Home()}}
 ];
 function openParadigmContext(id){
  const target=paradigmContextLinks.find(item=>item.id===id);

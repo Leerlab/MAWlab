@@ -4,7 +4,7 @@ Oefensite voor maatschappijwetenschappen (havo en vwo). Open index.html in een b
 
 ## Navigatie
 
-De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; B1 Socialisatie, B2 Politieke socialisatie en B3 Visies vanuit paradigma’s op (politieke) socialisatie zijn beschikbaar bij Examendomeinen → B Vorming; C1 Nationale en internationale verhoudingen en C2 Macht en gezag zijn beschikbaar bij Examendomeinen → C Verhouding. De overige onderzoeksonderwerpen en subdomeinen zijn nog in ontwikkeling.
+De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; B1 Socialisatie, B2 Politieke socialisatie en B3 Visies vanuit paradigma’s op (politieke) socialisatie zijn beschikbaar bij Examendomeinen → B Vorming; C1 Nationale en internationale verhoudingen en C2 Macht en gezag en C3 Internationale conflicten en samenwerking zijn beschikbaar bij Examendomeinen → C Verhouding. De overige onderzoeksonderwerpen en subdomeinen zijn nog in ontwikkeling.
 
 ## Inhoud
 
@@ -15,7 +15,7 @@ De vier hoofdconcepten en 23 kernconcepten komen uit de [syllabus MAW vwo 2027, 
 De 15 aannames zijn overgenomen uit de syllabus MAW vwo 2027, subdomein A2, 2.5 (p. 8–11). De 40 herkenningsbronnen, 20 onderbouwingsbronnen en 10 casussen zijn fictief en zelfgeschreven. Iedere casus heeft vier perspectieven. Bij open antwoorden vergelijken leerlingen met een voorbeeldantwoord en beoordelen zij zichzelf aan de hand van criteria; de website beoordeelt open redeneringen niet automatisch.
 
 ### Paradigma’s per context
-De pagina Paradigma’s bevat snelkoppelingen naar de bestaande contextgebonden paradigma-oefeningen: B3 (politieke) socialisatie en C2 (macht en gezag, 10.2). Bij het toevoegen van een nieuw syllabusonderwerp met paradigma-oefeningen: voeg een item toe aan `paradigmContextLinks` in paradigms.js met titel, syllabuscode, korte omschrijving en een functie die de bijbehorende module met het juiste onderwerp geselecteerd opent. Gebruik de bestaande oefenbank en voortgang; maak geen dubbele oefeningen. Houd andere theorieën (zoals de vijf theorieën over internationale betrekkingen) onderscheiden van de vier algemene paradigma’s. Voeg alleen links naar daadwerkelijk beschikbare oefeningen toe.
+De pagina Paradigma’s bevat snelkoppelingen naar de bestaande contextgebonden paradigma-oefeningen: B3 (politieke) socialisatie, C2 (macht en gezag, 10.2) en C3 (conflicten en samenwerking, 11.1). Bij het toevoegen van een nieuw syllabusonderwerp met paradigma-oefeningen: voeg een item toe aan `paradigmContextLinks` in paradigms.js met titel, syllabuscode, korte omschrijving en een functie die de bijbehorende module met het juiste onderwerp geselecteerd opent. Gebruik de bestaande oefenbank en voortgang; maak geen dubbele oefeningen. Houd andere theorieën (zoals de vijf theorieën over internationale betrekkingen) onderscheiden van de vier algemene paradigma’s. Voeg alleen links naar daadwerkelijk beschikbare oefeningen toe.
 
 ## Onderzoeksvaardigheden (A3.2, fase 1)
 
@@ -41,13 +41,17 @@ Onderzoeksvragen en hypothesen: 30 actieve fictieve oefenvragen, verdeeld over h
 
 107 eigen oefenvragen op basis van 10.1–10.2 (syllabus MAW vwo 2027, p. 27–29) en bijlage 5 (p. 85–87): 66 herkenningsvragen en 41 toepassingsvragen. Elf thema’s: macht, machtsbronnen, gezag, polity/politics/policy, paradigma’s en toetsbare hypothesen, methoden voor machtonderzoek, law of anticipated reactions, systeemmodel, barrièremodel, politieke actoren en media, stromenmodel. De onderdelen uit bijlage 5 zijn als zodanig gemarkeerd. Casussen zijn fictief; alle vragen hebben uitleg en open vragen een voorbeeldantwoord met zelfbeoordeling. Examenniveau bevat nog geen opgaven.
 
+## Domein C – C3 Internationale conflicten en samenwerking (vwo)
+
+94 eigen oefenvragen op basis van eindterm 11.1–11.4 (syllabus MAW vwo 2027, p. 30–32): 56 herkenningsvragen en 38 toepassingsvragen. Negen thema’s: maatschappelijke en politieke conflicten, de vier paradigma’s (inclusief Marx en Huntington), vormen en oorzaken van internationale conflicten, conflictoplossing, samenwerking, voorwaarden en asymmetrische interdependentie, harmonie- en conflictmodel, veiligheidsdilemma, prisoner’s dilemma/collectieve actie/free-riders. Fictieve bronnen; bij alle toepassingsvragen staan uitleg, stappenplan, voorbeeldantwoord en zelfbeoordeling volgens de afspraken over gewone lesstof en kernconcepten. De zeven directe kernconceptvragen bevatten gemarkeerde definitie-elementen. Examenniveau bevat nog geen opgaven. Er is een snelkoppeling naar 11.1 vanuit Paradigma’s.
+
 ## Niveaubeleid voor onderzoeksvaardigheden en examendomeinen
 
 Deze modules hebben 3 zichtbare niveaus: 1 Herkennen, 2 Toepassen (bij onderzoeksvaardigheden: Zelf formuleren), 3 Examenniveau. Het derde niveau is uitsluitend een inactieve placeholder totdat de formulering en antwoordmodellen opnieuw afgestemd zijn op echte examens. De kennisvragen en oude examengerichte oefeningen blijven in de bronbanken staan, maar zijn niet toegankelijk via de oefeninterface en tellen niet mee bij voortgang of aantallen. De oorspronkelijke vraag-ID's en voortgang blijven behouden. Gebruik voor nieuwe modules de gedeelde helpers activeStudyLevel, activeStudyQuestion, activeStudyCount, pendingExamLevel en pendingExamProgress. Kernconcepten en paradigma’s behouden hun vier niveaus.
 
 ## Antwoordstructuur bij toepassen
 
-Alle 135 toepassingsvragen van B1–C2 hebben een specifieke uitwerking in application-data.js. De gedeelde helpers in application.js tonen het juiste stappenplan, voorbeeldantwoord en criteria. Bij kernconcepten verwerken leerlingen de relevante definitie-elementen in hun antwoord, onderstrepen die en koppelen ze aan brongegevens. In de voorbeeldantwoorden markeert `[[...]]` alleen de taal uit de definitie (niet de brongegevens). Bij overige lesstof begint het voorbeeld met een korte uitleg van het begrip of de theorie, gevolgd door toepassing op de bron. Bij gecombineerde vragen gelden beide aanpakken. Onderzoeksvaardigheden blijven gericht op het formuleren van een onderzoeksvraag of hypothese; als het type wordt gevraagd, wordt de betekenis kort uitgelegd. Algemene paradigma-oefeningen beginnen met een relevante aanname of uitgangspunt. Bij nieuwe toepassingsvragen: kies vooraf de passende antwoordstructuur en voeg een eigen uitwerking met dezelfde vraag-ID toe aan application-data.js; voeg bij kernconcepten passende denkstappen en gemarkeerde definitie-elementen toe. Behoud inhoudelijke criteria en registreer onderstreping via zelfbeoordeling, niet automatische inhoudelijke beoordeling.
+Alle 173 toepassingsvragen van B1–C3 hebben een specifieke uitwerking: in application-data.js (B1–C2), of direct in de oefenbank (C3: applicationDraft). De gedeelde helpers in application.js tonen het juiste stappenplan, voorbeeldantwoord en criteria. Bij kernconcepten verwerken leerlingen de relevante definitie-elementen in hun antwoord, onderstrepen die en koppelen ze aan brongegevens. In de voorbeeldantwoorden markeert `[[...]]` alleen de taal uit de definitie (niet de brongegevens). Bij overige lesstof begint het voorbeeld met een korte uitleg van het begrip of de theorie, gevolgd door toepassing op de bron. Bij gecombineerde vragen gelden beide aanpakken. Onderzoeksvaardigheden blijven gericht op het formuleren van een onderzoeksvraag of hypothese; als het type wordt gevraagd, wordt de betekenis kort uitgelegd. Algemene paradigma-oefeningen beginnen met een relevante aanname of uitgangspunt. Bij nieuwe toepassingsvragen: kies vooraf de passende antwoordstructuur en voeg een eigen uitwerking met dezelfde vraag-ID toe aan application-data.js; voeg bij kernconcepten passende denkstappen en gemarkeerde definitie-elementen toe. Behoud inhoudelijke criteria en registreer onderstreping via zelfbeoordeling, niet automatische inhoudelijke beoordeling.
 
 ## Onderhoud
 
@@ -67,6 +71,8 @@ Alle 135 toepassingsvragen van B1–C2 hebben een specifieke uitwerking in appli
 - c1-data.js bevat de C1-vragen (alleen herkennen en toepassen).
 - c2.js regelt de oefenmodule C2 en afzonderlijke lokale voortgang.
 - c2-data.js bevat de C2-vragen (alleen herkennen en toepassen).
+- c3.js regelt de C3-module en lokale voortgang.
+- c3-data.js bevat de C3-vragen en bijbehorende toepassingsstructuur.
 - data.js bevat de concepten en definities.
 - book.svg is de voormalige illustratie (niet meer zichtbaar op de oefensite).
 
