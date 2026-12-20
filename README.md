@@ -4,7 +4,7 @@ Oefensite voor maatschappijwetenschappen (havo en vwo). Open index.html in een b
 
 ## Navigatie
 
-De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; B1 Socialisatie, B2 Politieke socialisatie en B3 Visies vanuit paradigma’s op (politieke) socialisatie zijn beschikbaar bij Examendomeinen → B Vorming; C1 Nationale en internationale verhoudingen is beschikbaar bij Examendomeinen → C Verhouding. De overige onderzoeksonderwerpen en subdomeinen zijn nog in ontwikkeling.
+De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; B1 Socialisatie, B2 Politieke socialisatie en B3 Visies vanuit paradigma’s op (politieke) socialisatie zijn beschikbaar bij Examendomeinen → B Vorming; C1 Nationale en internationale verhoudingen en C2 Macht en gezag zijn beschikbaar bij Examendomeinen → C Verhouding. De overige onderzoeksonderwerpen en subdomeinen zijn nog in ontwikkeling.
 
 ## Inhoud
 
@@ -34,6 +34,10 @@ Onderzoeksvragen en hypothesen: 30 actieve fictieve oefenvragen, verdeeld over h
 
 95 eigen oefenvragen op basis van 9.1–9.2.5 (syllabus MAW vwo 2027, p. 24–26): 60 herkenningsvragen en 35 toepassingsvragen. Tien thema’s: sociale ongelijkheid, vier soorten hulpbronnen, mondiale verhoudingen, vijf theorieën over internationale betrekkingen, theorieën vergelijken en maatschappelijke posities en sociale gelaagdheid. De verdieping 9.1+ behandelt positietoewijzing en -verwerving, stratificatie, mobiliteit, meritocratie en sociale reproductie op basis van D4 (p. 52) en E3 (21.3, p. 63–64). Bestaande vraag-ID’s zijn ongewijzigd. Alle casussen zijn fictief; elk item heeft korte uitleg en open vragen hebben een voorbeeldantwoord met zelfbeoordelingscriteria. Examenniveau bevat nog geen opgaven.
 
+## Domein C – C2 Macht en gezag (vwo)
+
+107 eigen oefenvragen op basis van 10.1–10.2 (syllabus MAW vwo 2027, p. 27–29) en bijlage 5 (p. 85–87): 66 herkenningsvragen en 41 toepassingsvragen. Elf thema’s: macht, machtsbronnen, gezag, polity/politics/policy, paradigma’s en toetsbare hypothesen, methoden voor machtonderzoek, law of anticipated reactions, systeemmodel, barrièremodel, politieke actoren en media, stromenmodel. De onderdelen uit bijlage 5 zijn als zodanig gemarkeerd. Casussen zijn fictief; alle vragen hebben uitleg en open vragen een voorbeeldantwoord met zelfbeoordeling. Examenniveau bevat nog geen opgaven.
+
 ## Niveaubeleid voor onderzoeksvaardigheden en examendomeinen
 
 Deze modules hebben 3 zichtbare niveaus: 1 Herkennen, 2 Toepassen (bij onderzoeksvaardigheden: Zelf formuleren), 3 Examenniveau. Het derde niveau is uitsluitend een inactieve placeholder totdat de formulering en antwoordmodellen opnieuw afgestemd zijn op echte examens. De kennisvragen en oude examengerichte oefeningen blijven in de bronbanken staan, maar zijn niet toegankelijk via de oefeninterface en tellen niet mee bij voortgang of aantallen. De oorspronkelijke vraag-ID's en voortgang blijven behouden. Gebruik voor nieuwe modules de gedeelde helpers activeStudyLevel, activeStudyQuestion, activeStudyCount, pendingExamLevel en pendingExamProgress. Kernconcepten en paradigma’s behouden hun vier niveaus.
@@ -54,6 +58,8 @@ Deze modules hebben 3 zichtbare niveaus: 1 Herkennen, 2 Toepassen (bij onderzoek
 - b3-data.js bevat de B3-vragen (alleen herkennen en toepassen).
 - c1.js regelt de oefenmodule C1 en afzonderlijke lokale voortgang.
 - c1-data.js bevat de C1-vragen (alleen herkennen en toepassen).
+- c2.js regelt de oefenmodule C2 en afzonderlijke lokale voortgang.
+- c2-data.js bevat de C2-vragen (alleen herkennen en toepassen).
 - data.js bevat de concepten en definities.
 - book.svg is de voormalige illustratie (niet meer zichtbaar op de oefensite).
 
