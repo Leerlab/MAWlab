@@ -45,6 +45,10 @@ Onderzoeksvragen en hypothesen: 30 actieve fictieve oefenvragen, verdeeld over h
 
 Deze modules hebben 3 zichtbare niveaus: 1 Herkennen, 2 Toepassen (bij onderzoeksvaardigheden: Zelf formuleren), 3 Examenniveau. Het derde niveau is uitsluitend een inactieve placeholder totdat de formulering en antwoordmodellen opnieuw afgestemd zijn op echte examens. De kennisvragen en oude examengerichte oefeningen blijven in de bronbanken staan, maar zijn niet toegankelijk via de oefeninterface en tellen niet mee bij voortgang of aantallen. De oorspronkelijke vraag-ID's en voortgang blijven behouden. Gebruik voor nieuwe modules de gedeelde helpers activeStudyLevel, activeStudyQuestion, activeStudyCount, pendingExamLevel en pendingExamProgress. Kernconcepten en paradigma’s behouden hun vier niveaus.
 
+## Antwoordstructuur bij toepassen
+
+Alle 135 toepassingsvragen van B1–C2 hebben een specifieke uitwerking in application-data.js. De gedeelde helpers in application.js tonen het juiste stappenplan, voorbeeldantwoord en criteria. Bij kernconcepten verwerken leerlingen de relevante definitie-elementen in hun antwoord, onderstrepen die en koppelen ze aan brongegevens. In de voorbeeldantwoorden markeert `[[...]]` alleen de taal uit de definitie (niet de brongegevens). Bij overige lesstof begint het voorbeeld met een korte uitleg van het begrip of de theorie, gevolgd door toepassing op de bron. Bij gecombineerde vragen gelden beide aanpakken. Onderzoeksvaardigheden blijven gericht op het formuleren van een onderzoeksvraag of hypothese; als het type wordt gevraagd, wordt de betekenis kort uitgelegd. Algemene paradigma-oefeningen beginnen met een relevante aanname of uitgangspunt. Bij nieuwe toepassingsvragen: kies vooraf de passende antwoordstructuur en voeg een eigen uitwerking met dezelfde vraag-ID toe aan application-data.js; voeg bij kernconcepten passende denkstappen en gemarkeerde definitie-elementen toe. Behoud inhoudelijke criteria en registreer onderstreping via zelfbeoordeling, niet automatische inhoudelijke beoordeling.
+
 ## Onderhoud
 
 - index.html bevat de pagina en vormgeving.
