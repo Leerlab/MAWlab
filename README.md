@@ -19,7 +19,14 @@ De pagina Paradigma’s bevat snelkoppelingen naar de bestaande contextgebonden 
 
 ## Onderzoeksvaardigheden (A3.2, fase 1)
 
-Onderzoeksvragen en hypothesen: 30 actieve fictieve oefenvragen, verdeeld over herkennen (16) en zelf formuleren (14). Iedere vraag heeft een antwoord en een korte uitleg. Open vragen hebben daarnaast een voorbeeldantwoord en zelfbeoordelingscriteria. Examenniveau is voorlopig in ontwikkeling. De oefeningen volgen de didactische afspraak dat vragen naar samenhang beschrijvend zijn; verklarende vragen zoeken een verklaring. De leerling kan onderwerpen filteren en onvolledig beantwoorde vragen herhalen.
+Onderzoeksvragen en hypothesen: 30 actieve fictieve oefenvragen op bovenbouw-vwo-niveau, verdeeld over herkennen (16) en zelf formuleren (14). Taak 02 heeft alle actieve vragen herschreven met realistische, inhoudelijk samenhangende onderzoekssituaties rond MAW-thema’s. Iedere vraag heeft een antwoord en uitleg; open vragen hebben een vraaggericht stappenplan, voorbeeldantwoord en specifieke zelfbeoordelingscriteria. Andere inhoudelijk juiste formuleringen zijn toegestaan. Examenniveau blijft in ontwikkeling. Alle oorspronkelijke vraag-ID’s en de localStorage-sleutel `mawResearch2027` zijn gelijk gebleven: eerdere beoordelingen blijven zichtbaar en worden vervangen als de leerling de vraag opnieuw maakt.
+
+### Didactische afspraken voor huidige en toekomstige onderzoeksvaardigheden
+- Een **beschrijvende** vraag brengt een verschijnsel, verschil of samenhang in kaart. Een vraag naar samenhang is altijd beschrijvend; een verband is nog geen verklaring. Een **verklarende** vraag zoekt naar een mogelijke oorzaak of verklaring. Een causale hypothese is een te toetsen verwachting, geen aangetoond effect.
+- Laat leerlingen zelfstandig variabelen, populatie en onderzoeksdoel selecteren. Goede vragen zijn open, neutraal, specifiek, afgebakend, onderzoekbaar en passen bij het doel. Bij uitleg van het vraagtype: eerst de betekenis van het type uitleggen, dan toepassen op de eigen vraag.
+- Hypothesen zijn toetsbare uitspraken, sluiten aan bij de onderzoeksvraag, bevatten de relevante variabelen en populatie en zo nodig een verwachte richting. Een beschrijvende hypothese voorspelt samenhang of verschil zonder causaliteit te claimen. Een verklarende hypothese kan een verwacht effect voorspellen.
+- Gebruik ook bij conceptuele modellen, onafhankelijke en afhankelijke variabelen, operationaliseren, indicatoren, correlatie en causaliteit, onderzoeksmethoden, validiteit, betrouwbaarheid, representativiteit en generaliseerbaarheid uitdagende, meer-variabele MAW-casussen. Betrek waar passend alternatieve verklaringen, tijdsvolgorde, meetbaarheid en onderzoeksopzet. Geef de gevraagde formulering niet letterlijk weg; maak fictieve gegevens als zodanig herkenbaar.
+- De twaalf herbruikbare casussen staan in `rqCases` in research-data.js. Vragen hebben `caseId`, `theme`, `skills`, stabiele `id`, `topic` en `level`, en verder `source`, `prompt`, `explanation` plus `options`/`correct` of `model`/`steps`/`criteria`. Gebruik deze velden ook voor de toekomstige vragendatabase en oefentoetsgenerator; alleen actieve niveaus 1 en 2 opnemen. De historische kennis- en examenvragen zijn bewaard maar niet toegankelijk. Antwoorduitleg verwijst naar de inhoud van antwoordalternatieven, niet naar hun positie (de interface schudt de opties).
 
 ## Domein B – B1 Socialisatie (vwo)
 
@@ -60,7 +67,7 @@ Alle 173 toepassingsvragen van B1–C3 hebben een specifieke uitwerking: in appl
 - paradigms.js regelt de vier paradigma-oefenniveaus, feedback en afzonderlijke lokale voortgang.
 - paradigm-data.js bevat de letterlijke aannames en de oefenbanken.
 - research.js regelt de A3.2-oefeningen, zelfbeoordeling en lokale voortgang.
-- research-data.js bevat de 60 oefenvragen en uitleg.
+- research-data.js bevat 30 actieve, vernieuwde vragen, 12 herbruikbare casussen en 30 gearchiveerde vragen.
 - b1.js regelt de oefenmodule B1 en afzonderlijke lokale voortgang.
 - b1-data.js bevat de B1-vragen.
 - b2.js regelt de oefenmodule B2 en afzonderlijke lokale voortgang.
