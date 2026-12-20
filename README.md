@@ -4,7 +4,7 @@ Oefensite voor maatschappijwetenschappen (havo en vwo). Open index.html in een b
 
 ## Navigatie
 
-De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; B1 Socialisatie is beschikbaar bij Examendomeinen → B Vorming; de overige onderzoeksonderwerpen en subdomeinen zijn nog in ontwikkeling.
+De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; B1 Socialisatie en B2 Politieke socialisatie zijn beschikbaar bij Examendomeinen → B Vorming; de overige onderzoeksonderwerpen en subdomeinen zijn nog in ontwikkeling.
 
 ## Inhoud
 
@@ -22,6 +22,10 @@ Onderzoeksvragen en hypothesen: 60 fictieve oefenvragen, 30 per onderwerp, verde
 
 116 eigen oefenvragen op basis van de syllabus MAW vwo 2027 (4.1–4.4, p. 16–21), verdeeld over het socialisatieproces, vormen van socialisatie, identiteit en cultuur. Vier niveaus: kennis, herkennen, toepassen, examenniveau. Alle vragen hebben een antwoord met korte uitleg; open antwoorden bevatten zelfbeoordelingscriteria en het examenniveau oefenpunten. Alle bronnen/casussen zijn fictief. HAVO-specifieke uitwerking volgt later.
 
+## Domein B – B2 Politieke socialisatie (vwo)
+
+108 eigen oefenvragen op basis van de syllabus MAW vwo 2027 (5.1–5.2, p. 21–22). Onderdeel 5.2 is didactisch opgesplitst in ideologieën en traditionele stromingen, politieke dimensies en internationalisme/nationalisme. Vier niveaus: kennis, herkennen, toepassen, examenniveau. Bij elke vraag staat uitleg en bij open vragen zelfbeoordeling. De casussen en politieke standpunten zijn fictief; de leerlingen classificeren standpunten, niet echte partijen. 
+
 ## Onderhoud
 
 - index.html bevat de pagina en vormgeving.
@@ -32,6 +36,8 @@ Onderzoeksvragen en hypothesen: 60 fictieve oefenvragen, 30 per onderwerp, verde
 - research-data.js bevat de 60 oefenvragen en uitleg.
 - b1.js regelt de oefenmodule B1 en afzonderlijke lokale voortgang.
 - b1-data.js bevat de B1-vragen.
+- b2.js regelt de oefenmodule B2 en afzonderlijke lokale voortgang.
+- b2-data.js bevat de B2-vragen.
 - data.js bevat de concepten en definities.
 - book.svg is de voormalige illustratie (niet meer zichtbaar op de oefensite).
 
