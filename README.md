@@ -4,7 +4,7 @@ Oefensite voor maatschappijwetenschappen (havo en vwo). Open index.html in een b
 
 ## Navigatie
 
-De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; B1 Socialisatie, B2 Politieke socialisatie en B3 Visies vanuit paradigma’s op (politieke) socialisatie zijn beschikbaar bij Examendomeinen → B Vorming; de overige onderzoeksonderwerpen en subdomeinen zijn nog in ontwikkeling.
+De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; B1 Socialisatie, B2 Politieke socialisatie en B3 Visies vanuit paradigma’s op (politieke) socialisatie zijn beschikbaar bij Examendomeinen → B Vorming; C1 Nationale en internationale verhoudingen is beschikbaar bij Examendomeinen → C Verhouding. De overige onderzoeksonderwerpen en subdomeinen zijn nog in ontwikkeling.
 
 ## Inhoud
 
@@ -30,6 +30,10 @@ Onderzoeksvragen en hypothesen: 30 actieve fictieve oefenvragen, verdeeld over h
 
 40 eigen oefenvragen op basis van eindterm 6 (syllabus MAW vwo 2027, p. 22–23): 24 herkenningsvragen en 16 toepassingsvragen. Vier thema’s: functionalisme, conflict, sociaalconstructivisme en vergelijking. Alle casussen zijn fictief; elk item heeft korte uitleg en open vragen hebben een voorbeeldantwoord met zelfbeoordelingscriteria. Examenniveau bevat nog geen opgaven.
 
+## Domein C – C1 Nationale en internationale verhoudingen (vwo)
+
+75 eigen oefenvragen op basis van 9.1–9.2.5 (syllabus MAW vwo 2027, p. 24–26): 48 herkenningsvragen en 27 toepassingsvragen. Negen thema’s: sociale ongelijkheid, vier soorten hulpbronnen, mondiale verhoudingen, vijf theorieën over internationale betrekkingen en theorieën vergelijken. Alle casussen zijn fictief; elk item heeft korte uitleg en open vragen hebben een voorbeeldantwoord met zelfbeoordelingscriteria. Examenniveau bevat nog geen opgaven.
+
 ## Niveaubeleid voor onderzoeksvaardigheden en examendomeinen
 
 Deze modules hebben 3 zichtbare niveaus: 1 Herkennen, 2 Toepassen (bij onderzoeksvaardigheden: Zelf formuleren), 3 Examenniveau. Het derde niveau is uitsluitend een inactieve placeholder totdat de formulering en antwoordmodellen opnieuw afgestemd zijn op echte examens. De kennisvragen en oude examengerichte oefeningen blijven in de bronbanken staan, maar zijn niet toegankelijk via de oefeninterface en tellen niet mee bij voortgang of aantallen. De oorspronkelijke vraag-ID's en voortgang blijven behouden. Gebruik voor nieuwe modules de gedeelde helpers activeStudyLevel, activeStudyQuestion, activeStudyCount, pendingExamLevel en pendingExamProgress. Kernconcepten en paradigma’s behouden hun vier niveaus.
@@ -48,6 +52,8 @@ Deze modules hebben 3 zichtbare niveaus: 1 Herkennen, 2 Toepassen (bij onderzoek
 - b2-data.js bevat de B2-vragen.
 - b3.js regelt de oefenmodule B3 en afzonderlijke lokale voortgang.
 - b3-data.js bevat de B3-vragen (alleen herkennen en toepassen).
+- c1.js regelt de oefenmodule C1 en afzonderlijke lokale voortgang.
+- c1-data.js bevat de C1-vragen (alleen herkennen en toepassen).
 - data.js bevat de concepten en definities.
 - book.svg is de voormalige illustratie (niet meer zichtbaar op de oefensite).
 
