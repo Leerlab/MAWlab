@@ -16,15 +16,19 @@ De 15 aannames zijn overgenomen uit de syllabus MAW vwo 2027, subdomein A2, 2.5 
 
 ## Onderzoeksvaardigheden (A3.2, fase 1)
 
-Onderzoeksvragen en hypothesen: 60 fictieve oefenvragen, 30 per onderwerp, verdeeld over kennis, herkennen, zelf formuleren en examenniveau. Iedere vraag heeft een antwoord en een korte uitleg. Open vragen hebben daarnaast een voorbeeldantwoord en zelfbeoordelingscriteria; op niveau 4 is ieder criterium één oefenpunt. Dit zijn geen officiële examenvragen of automatische cijfers. De oefeningen volgen de didactische afspraak dat vragen naar samenhang beschrijvend zijn; verklarende vragen zoeken een verklaring. De leerling kan onderwerpen filteren en onvolledig beantwoorde vragen herhalen.
+Onderzoeksvragen en hypothesen: 30 actieve fictieve oefenvragen, verdeeld over herkennen (16) en zelf formuleren (14). Iedere vraag heeft een antwoord en een korte uitleg. Open vragen hebben daarnaast een voorbeeldantwoord en zelfbeoordelingscriteria. Examenniveau is voorlopig in ontwikkeling. De oefeningen volgen de didactische afspraak dat vragen naar samenhang beschrijvend zijn; verklarende vragen zoeken een verklaring. De leerling kan onderwerpen filteren en onvolledig beantwoorde vragen herhalen.
 
 ## Domein B – B1 Socialisatie (vwo)
 
-116 eigen oefenvragen op basis van de syllabus MAW vwo 2027 (4.1–4.4, p. 16–21), verdeeld over het socialisatieproces, vormen van socialisatie, identiteit en cultuur. Vier niveaus: kennis, herkennen, toepassen, examenniveau. Alle vragen hebben een antwoord met korte uitleg; open antwoorden bevatten zelfbeoordelingscriteria en het examenniveau oefenpunten. Alle bronnen/casussen zijn fictief. HAVO-specifieke uitwerking volgt later.
+57 actieve eigen oefenvragen op basis van de syllabus MAW vwo 2027 (4.1–4.4, p. 16–21), verdeeld over het socialisatieproces, vormen van socialisatie, identiteit en cultuur. Drie zichtbare niveaus: herkennen (35 vragen), toepassen (22 vragen), examenniveau (in ontwikkeling). Alle actieve vragen hebben een antwoord met korte uitleg; open antwoorden bevatten zelfbeoordelingscriteria. Alle bronnen/casussen zijn fictief. HAVO-specifieke uitwerking volgt later.
 
 ## Domein B – B2 Politieke socialisatie (vwo)
 
-108 eigen oefenvragen op basis van de syllabus MAW vwo 2027 (5.1–5.2, p. 21–22). Onderdeel 5.2 is didactisch opgesplitst in ideologieën en traditionele stromingen, politieke dimensies en internationalisme/nationalisme. Vier niveaus: kennis, herkennen, toepassen, examenniveau. Bij elke vraag staat uitleg en bij open vragen zelfbeoordeling. De casussen en politieke standpunten zijn fictief; de leerlingen classificeren standpunten, niet echte partijen. 
+55 actieve eigen oefenvragen op basis van de syllabus MAW vwo 2027 (5.1–5.2, p. 21–22). Onderdeel 5.2 is didactisch opgesplitst in ideologieën en traditionele stromingen, politieke dimensies en internationalisme/nationalisme. Drie zichtbare niveaus: herkennen (34 vragen), toepassen (21 vragen), examenniveau (in ontwikkeling). Bij elke actieve vraag staat uitleg en bij open vragen zelfbeoordeling. De casussen en politieke standpunten zijn fictief; de leerlingen classificeren standpunten, niet echte partijen. 
+
+## Niveaubeleid voor onderzoeksvaardigheden en examendomeinen
+
+Deze modules hebben 3 zichtbare niveaus: 1 Herkennen, 2 Toepassen (bij onderzoeksvaardigheden: Zelf formuleren), 3 Examenniveau. Het derde niveau is uitsluitend een inactieve placeholder totdat de formulering en antwoordmodellen opnieuw afgestemd zijn op echte examens. De kennisvragen en oude examengerichte oefeningen blijven in de bronbanken staan, maar zijn niet toegankelijk via de oefeninterface en tellen niet mee bij voortgang of aantallen. De oorspronkelijke vraag-ID's en voortgang blijven behouden. Gebruik voor nieuwe modules de gedeelde helpers activeStudyLevel, activeStudyQuestion, activeStudyCount, pendingExamLevel en pendingExamProgress. Kernconcepten en paradigma’s behouden hun vier niveaus.
 
 ## Onderhoud
 

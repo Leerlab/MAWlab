@@ -82,6 +82,13 @@ const examDomains=[
  {code:'D',name:'Binding',tone:'green',summary:'Sociale cohesie, instituties en nationale identiteit.',subs:['D1 – Sociale cohesie','D2 – Politieke instituties en representatie/representativiteit','D3 – Politieke bindingen','D4 – Affectieve bindingen','D5 – Overheidsbeleid en politieke standpunten']},
  {code:'E',name:'Verandering',tone:'purple',summary:'Modernisering en maatschappelijke veranderingsprocessen.',subs:['E1 – Rationalisering, individualisering en institutionalisering','E2 – Staatsvorming, democratisering en globalisering','E3 – Effecten van veranderingen','E4 – Politieke stromingen en veranderingsprocessen']}
 ];
+// Onderzoeksvaardigheden en examendomeinen: drie zichtbare niveaus. Originele
+// banknummers 1 en 2 zijn nu niveau 1 en 2; 0 en 3 blijven gearchiveerd.
+const activeStudyLevel=i=>i===1||i===2;
+const activeStudyQuestion=q=>!!q&&activeStudyLevel(q.level);
+const activeStudyCount=bank=>bank.filter(activeStudyQuestion).length;
+function pendingExamLevel(){return `<button class="level pending-level" disabled aria-disabled="true"><span class="tile" style="background:#eeeaf6;color:#77728e">${icon(7,27)}</span><small>Niveau 3</small><strong>Examenniveau</strong><p>In ontwikkeling</p></button>`;}
+function pendingExamProgress(){return '<section class="panel pending-progress"><h3>3. Examenniveau</h3><p>In ontwikkeling</p></section>';}
 const researchTopics=[
  'Onderzoeksvragen en hypothesen','Variabelen en operationaliseren','Onderzoeksmethoden',
  'Betrouwbaarheid en validiteit','Steekproeven, representativiteit en generaliseerbaarheid',
@@ -105,13 +112,13 @@ function domainHome(code){
  if(!d){examHome();return;}
  header(6);
  main.innerHTML=`${backLink('Examendomeinen','examHome()')}<section class="home-heading compact-heading"><p class="home-subject">Examendomeinen · VWO</p><h1>Domein ${d.code} – ${d.name}</h1><p>${d.summary}</p></section>
- <section class="curriculum-list" aria-label="Subdomeinen">${d.subs.map((s,i)=>code==='B'&&i===0?`<button class="curriculum-row research-link" onclick="b1Home()"><span><strong>${s}</strong><small>4.1–4.4 · ${b1Bank.length} oefeningen</small></span><span aria-hidden="true">→</span></button>`:code==='B'&&i===1?`<button class="curriculum-row research-link" onclick="b2Home()"><span><strong>${s}</strong><small>5.1–5.2 · ${b2Bank.length} oefeningen</small></span><span aria-hidden="true">→</span></button>`:`<div class="curriculum-row research-pending"><strong>${s}</strong><small>In ontwikkeling</small></div>`).join('')}</section>
+ <section class="curriculum-list" aria-label="Subdomeinen">${d.subs.map((s,i)=>code==='B'&&i===0?`<button class="curriculum-row research-link" onclick="b1Home()"><span><strong>${s}</strong><small>4.1–4.4 · ${activeStudyCount(b1Bank)} oefeningen</small></span><span aria-hidden="true">→</span></button>`:code==='B'&&i===1?`<button class="curriculum-row research-link" onclick="b2Home()"><span><strong>${s}</strong><small>5.1–5.2 · ${activeStudyCount(b2Bank)} oefeningen</small></span><span aria-hidden="true">→</span></button>`:`<div class="curriculum-row research-pending"><strong>${s}</strong><small>In ontwikkeling</small></div>`).join('')}</section>
  <p class="curriculum-note" role="status">${code==='B'?'De overige subdomeinen zijn nog in ontwikkeling.':'De oefeningen voor dit domein zijn nog in ontwikkeling.'}</p>`;
 }
 function researchHome(){
  header(5);
  main.innerHTML=`${backLink('Hoofdmenu','landing()')}<section class="home-heading compact-heading"><h1>Onderzoeksvaardigheden</h1><p>Onderzoek begrijpen, opzetten en beoordelen.</p></section>
- <section class="curriculum-list" aria-label="Onderzoeksonderwerpen">${researchTopics.map((t,i)=>i===0?`<button class="curriculum-row research-link" onclick="researchQuestionsHome()"><span><strong>${t}</strong><small>A3.2 · Fase 1 · ${rqBank.length} oefeningen</small></span><span aria-hidden="true">→</span></button>`:`<div class="curriculum-row research-pending"><strong>${t}</strong><small>In ontwikkeling</small></div>`).join('')}</section>
+ <section class="curriculum-list" aria-label="Onderzoeksonderwerpen">${researchTopics.map((t,i)=>i===0?`<button class="curriculum-row research-link" onclick="researchQuestionsHome()"><span><strong>${t}</strong><small>A3.2 · Fase 1 · ${activeStudyCount(rqBank)} oefeningen</small></span><span aria-hidden="true">→</span></button>`:`<div class="curriculum-row research-pending"><strong>${t}</strong><small>In ontwikkeling</small></div>`).join('')}</section>
  <p class="curriculum-note" role="status">De overige onderzoeksonderwerpen zijn nog in ontwikkeling.</p>`;
 }
 landing()
