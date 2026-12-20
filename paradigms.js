@@ -11,13 +11,26 @@ let parLevel=0,parFilter=-1,parRound=10,parCase=0,parStats={},parQueue=[],parMis
 try{parStats=JSON.parse(localStorage.mawParadigms2027||'{}')||{}}catch{}
 
 function paradigmOverview(){return `<div class="para-overview">${paradigms.map((p,i)=>`<details class="para-detail"><summary>${parEscape(p.name)}</summary><p class="para-focus" style="color:${parInk[i]}">${parEscape(p.focus)}</p><p>${parEscape(p.summary)}</p><div class="para-assumptions"><h3>Letterlijke aannames uit de syllabus</h3><ul>${p.assumptions.map(a=>`<li>${parEscape(a[0])}</li>`).join('')}</ul><p><strong>Denkvraag:</strong> ${parEscape(p.question)}</p></div></details>`).join('')}</div>`}
+// Voeg hier bij nieuwe examendomeinen met paradigma-oefeningen een context toe.
+const paradigmContextLinks=[
+ {id:'b3',title:'(Politieke) socialisatie',code:'B3',description:'Verklaringen vanuit drie paradigma’s',open:()=>{b3Topic=-1;b3Home()}},
+ {id:'c2',title:'Macht en gezag',code:'C2 · 10.2',description:'Vier paradigma’s en toetsbare hypothesen',open:()=>{c2Topic=4;c2Home()}}
+];
+function openParadigmContext(id){
+ const target=paradigmContextLinks.find(item=>item.id===id);
+ if(target)target.open();
+}
+function paradigmContextMarkup(){
+ return `<h2>Paradigma’s per context</h2><section class="curriculum-list" aria-label="Contextgebonden paradigma-oefeningen">${paradigmContextLinks.map(item=>`<button class="curriculum-row research-link" onclick="openParadigmContext('${item.id}')"><span><strong>${parEscape(item.title)}</strong><small>${parEscape(item.code)} · ${parEscape(item.description)}</small></span><span aria-hidden="true">→</span></button>`).join('')}</section>`;
+}
 function paradigmHome(){header(3);renderParadigmHome()}
 function renderParadigmHome(){
   const bank=parBanks[parLevel];
   const total=parFilter<0?bank.length:bank.filter(x=>x.paradigm===parFilter).length;
   const count=parLevel===3?(parFilter<0?4:1):parLevel===1?(parRound===0?(parFilter<0?40:15):Math.min(parRound,parFilter<0?40:15)):parLevel===2?(parRound===0?total:Math.min(parRound,total)):total;
   main.innerHTML=`<section class="hero"><div><span class="tag">${icon(3,21)} Maatschappijwetenschappen</span><h1>Paradigma’s oefenen</h1><p>Bekijk maatschappelijke verschijnselen vanuit vier perspectieven.</p></div></section>
-  <h2>Kies je niveau</h2><section class="grid para-grid">${parLevels.map((n,i)=>`<button class="level ${i===parLevel?'chosen':''}" aria-pressed="${i===parLevel}" onclick="parLevel=${i};renderParadigmHome()"><span class="circle">${i===parLevel?icon(8,16):''}</span><span class="tile" style="background:${parColors[i]};color:${parInk[i]}">${icon(4+i,27)}</span><small>Niveau ${i+1}</small><strong>${n}</strong><p>${parDesc[i]}</p></button>`).join('')}</section>
+  ${paradigmContextMarkup()}
+  <h2>Algemene oefeningen: kies je niveau</h2><section class="grid para-grid">${parLevels.map((n,i)=>`<button class="level ${i===parLevel?'chosen':''}" aria-pressed="${i===parLevel}" onclick="parLevel=${i};renderParadigmHome()"><span class="circle">${i===parLevel?icon(8,16):''}</span><span class="tile" style="background:${parColors[i]};color:${parInk[i]}">${icon(4+i,27)}</span><small>Niveau ${i+1}</small><strong>${n}</strong><p>${parDesc[i]}</p></button>`).join('')}</section>
   <h2>Kies je onderwerp</h2><div class="row wrap para-filters"><button class="pill ${parFilter<0?'chosen':''}" aria-pressed="${parFilter<0}" onclick="parFilter=-1;renderParadigmHome()">${icon(10,17)} Alle paradigma’s</button>${paradigms.map((p,i)=>`<button class="pill ${i===parFilter?'chosen':''}" aria-pressed="${i===parFilter}" onclick="parFilter=${i};renderParadigmHome()">${parEscape(p.short)}</button>`).join('')}</div>
   ${parLevel===3?`<div class="para-setting"><label for="par-case">Kies een maatschappelijke casus</label><select id="par-case" onchange="parCase=Number(this.value)">${paradigmCases.map((c,i)=>`<option value="${i}" ${i===parCase?'selected':''}>${parEscape(c.title)}</option>`).join('')}</select><p class="muted">${parFilter<0?'Je bekijkt dezelfde casus achtereenvolgens vanuit alle vier de paradigma’s.':'Je redeneert vanuit het gekozen paradigma.'}</p></div>`:parLevel===1||parLevel===2?`<div class="para-setting"><label for="par-round">Aantal vragen per ronde</label><select id="par-round" onchange="parRound=Number(this.value);renderParadigmHome()"><option value="5" ${parRound===5?'selected':''}>5 vragen</option><option value="10" ${parRound===10?'selected':''}>10 vragen (of alle beschikbare)</option><option value="0" ${parRound===0?'selected':''}>Alle beschikbare vragen</option></select>${parLevel===1&&parFilter>=0?'<p class="muted">Je oefent extra met dit paradigma, afgewisseld met de andere paradigma’s.</p>':''}</div>`:''}
   <div class="row actions"><div class="row muted">${icon(0)} ${count} ${count===1?'vraag':'vragen'} · Niveau ${parLevel+1} · ${parLevels[parLevel]}</div><button class="start" onclick="startParadigms()">${icon(9,17)} Start met oefenen</button></div><h2>De vier paradigma’s</h2>${paradigmOverview()}<p class="para-note">Aannames uit de <a href="https://www.examenblad.nl/system/files/exam-document/2025-07/syllabus-maatschappijwetenschappen-vwo-2027_versie-2.pdf#page=8" target="_blank" rel="noopener">syllabus MAW vwo 2027, subdomein A2, 2.5</a>. Alle oefenbronnen en casussen zijn fictief.</p>`;

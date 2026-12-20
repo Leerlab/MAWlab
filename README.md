@@ -14,6 +14,9 @@ De vier hoofdconcepten en 23 kernconcepten komen uit de [syllabus MAW vwo 2027, 
 
 De 15 aannames zijn overgenomen uit de syllabus MAW vwo 2027, subdomein A2, 2.5 (p. 8–11). De 40 herkenningsbronnen, 20 onderbouwingsbronnen en 10 casussen zijn fictief en zelfgeschreven. Iedere casus heeft vier perspectieven. Bij open antwoorden vergelijken leerlingen met een voorbeeldantwoord en beoordelen zij zichzelf aan de hand van criteria; de website beoordeelt open redeneringen niet automatisch.
 
+### Paradigma’s per context
+De pagina Paradigma’s bevat snelkoppelingen naar de bestaande contextgebonden paradigma-oefeningen: B3 (politieke) socialisatie en C2 (macht en gezag, 10.2). Bij het toevoegen van een nieuw syllabusonderwerp met paradigma-oefeningen: voeg een item toe aan `paradigmContextLinks` in paradigms.js met titel, syllabuscode, korte omschrijving en een functie die de bijbehorende module met het juiste onderwerp geselecteerd opent. Gebruik de bestaande oefenbank en voortgang; maak geen dubbele oefeningen. Houd andere theorieën (zoals de vijf theorieën over internationale betrekkingen) onderscheiden van de vier algemene paradigma’s. Voeg alleen links naar daadwerkelijk beschikbare oefeningen toe.
+
 ## Onderzoeksvaardigheden (A3.2, fase 1)
 
 Onderzoeksvragen en hypothesen: 30 actieve fictieve oefenvragen, verdeeld over herkennen (16) en zelf formuleren (14). Iedere vraag heeft een antwoord en een korte uitleg. Open vragen hebben daarnaast een voorbeeldantwoord en zelfbeoordelingscriteria. Examenniveau is voorlopig in ontwikkeling. De oefeningen volgen de didactische afspraak dat vragen naar samenhang beschrijvend zijn; verklarende vragen zoeken een verklaring. De leerling kan onderwerpen filteren en onvolledig beantwoorde vragen herhalen.
