@@ -4,7 +4,7 @@ Oefensite voor maatschappijwetenschappen (havo en vwo). Open index.html in een b
 
 ## Navigatie
 
-De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; de overige onderzoeksonderwerpen en examendomeinoefeningen zijn nog in ontwikkeling.
+De startpagina biedt vier menu-ingangen: Kernconcepten, Paradigma’s, Onderzoeksvaardigheden en Examendomeinen. Kernconcepten bevat ook Definities kernconcepten; Voortgang blijft vanuit de bovenbalk bereikbaar. Examendomeinen biedt domeinen B, C, D en E en de VWO-subdomeinen. Het eerste onderzoeksonderdeel is beschikbaar; B1 Socialisatie is beschikbaar bij Examendomeinen → B Vorming; de overige onderzoeksonderwerpen en subdomeinen zijn nog in ontwikkeling.
 
 ## Inhoud
 
@@ -18,6 +18,10 @@ De 15 aannames zijn overgenomen uit de syllabus MAW vwo 2027, subdomein A2, 2.5 
 
 Onderzoeksvragen en hypothesen: 60 fictieve oefenvragen, 30 per onderwerp, verdeeld over kennis, herkennen, zelf formuleren en examenniveau. Iedere vraag heeft een antwoord en een korte uitleg. Open vragen hebben daarnaast een voorbeeldantwoord en zelfbeoordelingscriteria; op niveau 4 is ieder criterium één oefenpunt. Dit zijn geen officiële examenvragen of automatische cijfers. De oefeningen volgen de didactische afspraak dat vragen naar samenhang beschrijvend zijn; verklarende vragen zoeken een verklaring. De leerling kan onderwerpen filteren en onvolledig beantwoorde vragen herhalen.
 
+## Domein B – B1 Socialisatie (vwo)
+
+116 eigen oefenvragen op basis van de syllabus MAW vwo 2027 (4.1–4.4, p. 16–21), verdeeld over het socialisatieproces, vormen van socialisatie, identiteit en cultuur. Vier niveaus: kennis, herkennen, toepassen, examenniveau. Alle vragen hebben een antwoord met korte uitleg; open antwoorden bevatten zelfbeoordelingscriteria en het examenniveau oefenpunten. Alle bronnen/casussen zijn fictief. HAVO-specifieke uitwerking volgt later.
+
 ## Onderhoud
 
 - index.html bevat de pagina en vormgeving.
@@ -26,6 +30,8 @@ Onderzoeksvragen en hypothesen: 60 fictieve oefenvragen, 30 per onderwerp, verde
 - paradigm-data.js bevat de letterlijke aannames en de oefenbanken.
 - research.js regelt de A3.2-oefeningen, zelfbeoordeling en lokale voortgang.
 - research-data.js bevat de 60 oefenvragen en uitleg.
+- b1.js regelt de oefenmodule B1 en afzonderlijke lokale voortgang.
+- b1-data.js bevat de B1-vragen.
 - data.js bevat de concepten en definities.
 - book.svg is de voormalige illustratie (niet meer zichtbaar op de oefensite).
 

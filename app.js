@@ -23,7 +23,7 @@ function update(){['.level','.pill'].forEach((s,j)=>document.querySelectorAll(s)
 $('#count').innerHTML=icon(0)+' '+pool().length+' concepten · Niveau '+(level+1)+' · '+levels[level]}
 function list(){header(1);main.innerHTML='<button class="back-link" onclick="home()">← Kernconcepten oefenen</button><h1>Definities kernconcepten</h1><p>Bekijk de syllabusdefinities van 4 hoofdconcepten en 23 kernconcepten.</p><br><input type="search" aria-label="Zoek een concept" placeholder="Zoek een concept…" oninput="lookup(this.value)"><section id="concept-list"></section><h2>Paradigma’s</h2><p>Overzicht van de vier perspectieven en hun letterlijke syllabusaannames.</p>'+paradigmOverview();lookup('')}
 function lookup(q){$('#concept-list').innerHTML=data.filter(d=>d.name.toLowerCase().includes(q.trim().toLowerCase())).map(d=>`<details><summary>${d.name}</summary><small>${d.i<4?'Hoofdconcept':d.group.split('').map(x=>topics[x]).join(' · ')}</small><p>${d.def}</p></details>`).join('')||'<p>Geen concept gevonden.</p>'}
-function progressPage(){header(2);main.innerHTML='<h1>Voortgang</h1><p>Je laatste beoordeling op dit apparaat. De voortgang wordt lokaal bijgehouden.</p><h2>Kernconcepten</h2><p>Niveau 4 toetst de letterlijke tekst.</p>'+levels.map((l,i)=>{let ok=data.filter(d=>stats[i+'-'+d.i]===true),bad=data.filter(d=>stats[i+'-'+d.i]===false);return `<section class="panel"><h3>${i+1}. ${l}</h3><progress max="27" value="${ok.length}"></progress><p>${ok.length} van 27 goed · ${bad.length} herhalen · ${27-ok.length-bad.length} nog te oefenen</p>${bad.length?`<br><p>${bad.map(d=>d.name).join(', ')}</p><button onclick="retry(${i})">Herhaal deze concepten</button>`:''}</section>`}).join('')+paradigmProgressMarkup()+researchProgressMarkup()}
+function progressPage(){header(2);main.innerHTML='<h1>Voortgang</h1><p>Je laatste beoordeling op dit apparaat. De voortgang wordt lokaal bijgehouden.</p><h2>Kernconcepten</h2><p>Niveau 4 toetst de letterlijke tekst.</p>'+levels.map((l,i)=>{let ok=data.filter(d=>stats[i+'-'+d.i]===true),bad=data.filter(d=>stats[i+'-'+d.i]===false);return `<section class="panel"><h3>${i+1}. ${l}</h3><progress max="27" value="${ok.length}"></progress><p>${ok.length} van 27 goed · ${bad.length} herhalen · ${27-ok.length-bad.length} nog te oefenen</p>${bad.length?`<br><p>${bad.map(d=>d.name).join(', ')}</p><button onclick="retry(${i})">Herhaal deze concepten</button>`:''}</section>`}).join('')+paradigmProgressMarkup()+researchProgressMarkup()+b1ProgressMarkup()}
 function retry(i){level=i;start(data.filter(d=>stats[i+'-'+d.i]===false))}
 function shuffle(a){a=[...a];for(let j=a.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[a[k],a[j]]=[a[j],a[k]]}return a}
 function start(items=pool()){queue=shuffle(items);pos=0;miss=[];header();question()}
@@ -98,15 +98,15 @@ function examHome(){
  header(6);
  main.innerHTML=`${backLink('Hoofdmenu','landing()')}<section class="home-heading compact-heading"><h1>Examendomeinen</h1><p>Kies het domein dat je wilt oefenen.</p></section>
  <section class="domain-menu" aria-label="Examendomeinen B tot en met E">${examDomains.map(d=>`<button class="domain-card tone-${d.tone}" onclick="domainHome('${d.code}')"><span class="domain-symbol">${d.code}</span><span class="menu-copy"><strong>${d.name}</strong><span>${d.summary}</span></span><span class="menu-arrow">${menuIcon('arrow',21)}</span></button>`).join('')}</section>
- <p class="curriculum-note">De huidige indeling volgt de VWO-syllabus 2027. De HAVO-domeinen en de oefeningen worden later uitgewerkt.</p>`;
+ <p class="curriculum-note">De huidige indeling volgt de VWO-syllabus 2027. De HAVO-domeinen en overige oefeningen worden later uitgewerkt.</p>`;
 }
 function domainHome(code){
  const d=examDomains.find(x=>x.code===code);
  if(!d){examHome();return;}
  header(6);
  main.innerHTML=`${backLink('Examendomeinen','examHome()')}<section class="home-heading compact-heading"><p class="home-subject">Examendomeinen · VWO</p><h1>Domein ${d.code} – ${d.name}</h1><p>${d.summary}</p></section>
- <section class="curriculum-list" aria-label="Subdomeinen">${d.subs.map(s=>`<div class="curriculum-row"><strong>${s}</strong></div>`).join('')}</section>
- <p class="curriculum-note" role="status">De oefeningen voor dit domein zijn nog in ontwikkeling.</p>`;
+ <section class="curriculum-list" aria-label="Subdomeinen">${d.subs.map((s,i)=>code==='B'&&i===0?`<button class="curriculum-row research-link" onclick="b1Home()"><span><strong>${s}</strong><small>4.1–4.4 · ${b1Bank.length} oefeningen</small></span><span aria-hidden="true">→</span></button>`:`<div class="curriculum-row research-pending"><strong>${s}</strong><small>In ontwikkeling</small></div>`).join('')}</section>
+ <p class="curriculum-note" role="status">${code==='B'?'De overige subdomeinen zijn nog in ontwikkeling.':'De oefeningen voor dit domein zijn nog in ontwikkeling.'}</p>`;
 }
 function researchHome(){
  header(5);
