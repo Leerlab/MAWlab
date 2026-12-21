@@ -64,6 +64,7 @@ const menuIcons={
   network:'M12 3v5m0 8v5M3 12h5m8 0h5M8 8l-3-3m11 11 3 3m-3-11 3-3M8 16l-3 3 M8 8h8v8H8z',
   flask:'M9 3h6m-5 0v7l-6 10a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M7 15h10m-5 3h.01',
   exam:'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5m4-2v7',
+  database:'M5 3h14v18H5zM8 7h8M8 11h8M8 15h5M8 18h3',
   arrow:'M9 5l7 7-7 7',
   back:'M15 5l-7 7 7 7'
 };
@@ -74,7 +75,8 @@ const homeModules=[
  {title:'Kernconcepten',summary:'Definities leren, herkennen en uitschrijven.',icon:'book',tone:'blue',action:'home()'},
  {title:'Paradigma’s',summary:'Maatschappelijke verschijnselen vanuit vier perspectieven bekijken.',icon:'network',tone:'purple',action:'paradigmHome()'},
  {title:'Onderzoeksvaardigheden',summary:'Onderzoek opzetten, begrijpen en beoordelen.',icon:'flask',tone:'teal',action:'researchHome()'},
- {title:'Examendomeinen',summary:'Gericht oefenen met de onderwerpen uit de syllabus.',icon:'exam',tone:'amber',action:'examHome()'}
+ {title:'Examendomeinen',summary:'Gericht oefenen met de onderwerpen uit de syllabus.',icon:'exam',tone:'amber',action:'examHome()'},
+ {title:'Vragendatabase',summary:'Stel je eigen oefentoets samen.',icon:'database',tone:'green',action:'quizHome()'}
 ];
 const examDomains=[
  {code:'B',name:'Vorming',tone:'blue',summary:'Socialisatie, identiteit en cultuur.',subs:['B1 – Socialisatie','B2 – Politieke socialisatie','B3 – Visies vanuit paradigma’s op (politieke) socialisatie']},

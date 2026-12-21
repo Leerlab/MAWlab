@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="nl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAWlab – geïsoleerde responsive test</title>
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 16px;color:#201f3c}li{margin:8px 0}iframe{position:absolute;left:-20000px;top:0;border:0;height:900px;pointer-events:none}.ok{color:#17643e}.bad{color:#a22626}</style>
+<h1>Responsive browsertest MAWlab</h1>
+<p>Vier geïsoleerde testvensters. De test gebruikt geen bestaande browseropslag of leerlingresultaten.</p>
+<ul id="results"></ul>
+<script>
+(async()=>{
+ const sizes=[1280,768,390,320],list=document.querySelector('#results'),base=new URL('../index.html',location.href);
+ const rows=new Map(),frames=new Map();
+ for(const w of sizes){const li=document.createElement('li');li.textContent=w+' px: bezig…';rows.set(w,li);list.append(li)}
+ try{
+  const response=await fetch(base);if(!response.ok)throw Error('HTTP '+response.status);
+  const html=await response.text();
+  function childTest(width){
+   const issues=[];
+   const check=(test,desc)=>{if(!test)issues.push(desc)};
+   const overflow=label=>check(document.documentElement.scrollWidth<=innerWidth,label+' te breed: '+document.documentElement.scrollWidth+' / '+innerWidth);
+   try{
+    check(innerWidth===width,'viewport onjuist');check(document.querySelectorAll('.menu-card').length===5,'homepage');overflow('homepage');
+    document.querySelectorAll('.menu-card')[4].click();
+    check(!!document.querySelector('#db-tree'),'selectieboom');
+    // Werkelijke DOM-interacties, inclusief selecteren van domeinen en indeterminate.
+    const ds=document.querySelector('input[data-db-node="domains"]');ds.closest('details').open=true;
+    const c=document.querySelector('input[data-db-node="domain-C"]');c.closest('details').open=true;c.click();
+    check(c.checked&&ds.indeterminate,'domeinselectie');
+    document.querySelector('input[data-db-node="paradigms"]').click();document.querySelector('input[data-db-node="research"]').click();
+    check(document.querySelector('input[data-db-level="Examenniveau"]').disabled,'examenniveau');
+    const amount=document.querySelector('#db-amount');amount.value='30';amount.dispatchEvent(new Event('change'));
+    document.querySelector('input[name="db-mode"][value="test"]').click();
+    const sub=document.querySelector('input[data-db-node="domain-C1"]');sub.closest('details').open=true;overflow('uitgeklapte configuratie');
+    document.querySelector('.db-generate').click();
+    check(quizSession.questions.length===30,'30 vragen');
+    const split=Object.values(quizSession.questions.reduce((a,q)=>(a[q.groupId]=(a[q.groupId]||0)+1,a),{}));
+    check(split.length===3&&split.every(n=>n===10),'gelijke verdeling');
+    check(!document.querySelector('#db-feedback'),'geen feedback vóór inleveren');overflow('toets');
+    // Selectie/antwoord en navigatie via echte formulieren. 
+    const i=quizSession.questions.findIndex(q=>dbView(dbCatalog.entries.get(q.id)).type==='mc');quizMove(i);
+    const input=document.querySelector('input[name="db-answer"]');input.click();
+    const saved=quizCurrent().record.value;check(saved!==null,'antwoord opgeslagen');
+    quizMove((i+1)%30);quizMove(i);check(document.querySelector('input[name="db-answer"]:checked')?.value===saved,'antwoord hersteld');
+    let j=quizSession.questions.findIndex(q=>dbView(dbCatalog.entries.get(q.id)).type==='open');
+    if(j<0){const e=[...dbCatalog.entries.values()].find(e=>e.kind==='research'&&dbView(e).type==='open');j=quizSession.questions.findIndex(q=>q.groupId==='research');quizSession.questions[j].id=e.id;quizRenderQuestion()}
+    if(j>=0){quizMove(j);const ta=document.querySelector('#quiz-answer');ta.value='Eigen testantwoord';ta.dispatchEvent(new Event('input',{bubbles:true}));check(!document.querySelector('.para-help'),'geen stappenplan in toetsmodus')}
+    // Geen browserdialog: vul alle nog lege items met een syntactisch testantwoord.
+    for(const item of quizSession.questions){const rec=quizRecord(item.id),v=dbView(dbCatalog.entries.get(item.id));if(!dbHasAnswer(rec.value))rec.value=v.type==='blanks'?v.expected.map(()=>'?'):'?'}
+    quizSubmit();check(quizSession.phase==='review','voorlopig resultaat');overflow('resultaten');
+    quizPending();check(!!document.querySelector('#db-feedback'),'feedback na inleveren');overflow('open zelfbeoordeling');
+    for(const el of document.querySelectorAll('[data-db-criterion]'))el.click();
+    document.querySelector('.para-selfcheck .start').click();check(quizCurrent().record.score.status==='good','zelfbeoordeling verwerkt');
+   }catch(e){issues.push(String(e.message||e))}
+   parent.postMessage({kind:'mawResponsive',width,issues},'*');
+  }
+  window.addEventListener('message',e=>{
+   const d=e.data;if(d?.kind!=='mawResponsive'||!rows.has(d.width)||frames.get(d.width)?.contentWindow!==e.source)return;
+   const li=rows.get(d.width);li.className=d.issues.length?'bad':'ok';li.textContent=d.width+' px: '+(d.issues.length?'FOUT – '+d.issues.join('; '):'PASS – homepage, boomselectie, toets, navigatie, feedback, resultaten en zelfbeoordeling zonder horizontale overflow');frames.get(d.width).remove();
+  });
+  for(const w of sizes){
+   const frame=document.createElement('iframe');frame.setAttribute('sandbox','allow-scripts');frame.setAttribute('aria-hidden','true');frame.style.width=w+'px';frames.set(w,frame);
+   const script='<script>('+childTest.toString()+')('+w+');<'+ '/script>';
+   frame.srcdoc=html.replace(/<meta charset="utf-8">/,'<meta charset="utf-8"><base href="'+base.href+'">').replace('</html>',script+'</html>');
+   document.body.append(frame);
+  }
+  setTimeout(()=>{for(const [w,li] of rows)if(!li.className){li.className='bad';li.textContent=w+' px: geen testresultaat ontvangen'}},20000);
+ }catch(e){for(const [w,li] of rows){li.className='bad';li.textContent=w+' px: '+e.message}}
+})();
+</script></html>

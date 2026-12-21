@@ -13,9 +13,9 @@ try{parStats=JSON.parse(localStorage.mawParadigms2027||'{}')||{}}catch{}
 function paradigmOverview(){return `<div class="para-overview">${paradigms.map((p,i)=>`<details class="para-detail"><summary>${parEscape(p.name)}</summary><p class="para-focus" style="color:${parInk[i]}">${parEscape(p.focus)}</p><p>${parEscape(p.summary)}</p><div class="para-assumptions"><h3>Letterlijke aannames uit de syllabus</h3><ul>${p.assumptions.map(a=>`<li>${parEscape(a[0])}</li>`).join('')}</ul><p><strong>Denkvraag:</strong> ${parEscape(p.question)}</p></div></details>`).join('')}</div>`}
 // Voeg hier bij nieuwe examendomeinen met paradigma-oefeningen een context toe.
 const paradigmContextLinks=[
- {id:'b3',title:'(Politieke) socialisatie',code:'B3',description:'Verklaringen vanuit drie paradigma’s',open:()=>{b3Topic=-1;b3Home()}},
- {id:'c2',title:'Macht en gezag',code:'C2 · 10.2',description:'Vier paradigma’s en toetsbare hypothesen',open:()=>{c2Topic=4;c2Home()}},
- {id:'c3',title:'Conflicten en samenwerking',code:'C3 · 11.1',description:'Verklaringen vanuit de vier paradigma’s',open:()=>{c3Topic=1;c3Home()}}
+ {id:'b3',subdomain:'B3',title:'(Politieke) socialisatie',code:'B3',description:'Verklaringen vanuit drie paradigma’s',open:()=>{b3Topic=-1;b3Home()}},
+ {id:'c2',subdomain:'C2',topics:[4],title:'Macht en gezag',code:'C2 · 10.2',description:'Vier paradigma’s en toetsbare hypothesen',open:()=>{c2Topic=4;c2Home()}},
+ {id:'c3',subdomain:'C3',topics:[1],title:'Conflicten en samenwerking',code:'C3 · 11.1',description:'Verklaringen vanuit de vier paradigma’s',open:()=>{c3Topic=1;c3Home()}}
 ];
 function openParadigmContext(id){
  const target=paradigmContextLinks.find(item=>item.id===id);

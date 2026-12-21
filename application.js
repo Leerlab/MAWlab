@@ -23,13 +23,8 @@ function applyApplicationSpecs(){
    ];
   }
  }
- // Bij onderzoek gaat het om een vaardigheid: alleen bij de expliciete
- // typeringsvraag is ook een korte uitleg van het vraagtype nodig.
- const q=rqBank.find(q=>q.id==='a32-0-2-0');
- if(q){
-  q.model='Een beschrijvende onderzoeksvraag beschrijft kenmerken, verschillen of samenhang; zij zoekt geen verklaring.\n\nWelke samenhang bestaat er tussen deelname aan verenigingen en buurtverbondenheid onder 15- tot 19-jarige jongeren? Dit is daarom een beschrijvende vraag.';
-  q.criteria=['Ik heb kort uitgelegd wat een beschrijvende onderzoeksvraag is.',...q.criteria];
- }
+ // Onderzoeksvragen hebben sinds Taak 02 eigen uitwerkingen in research-data.js.
+ // Overschrijf ze hier niet met een ouder voorbeeldantwoord.
 }
 function applicationIsCore(q){return q.application&&q.application.kind!=='lesson'}
 function applicationHelp(q){
