@@ -22,7 +22,9 @@ function paradigmOverview(){return `<div class="para-overview">${paradigms.map((
 const paradigmContextLinks=[
  {id:'b3',subdomain:'B3',title:'(Politieke) socialisatie',code:'B3',description:'Verklaringen vanuit drie paradigma’s',open:()=>{b3Topic=-1;b3Home()}},
  {id:'c2',subdomain:'C2',topics:[4],title:'Macht en gezag',code:'C2 · 10.2',description:'Vier paradigma’s en toetsbare hypothesen',open:()=>{c2Topic=4;c2Home()}},
- {id:'c3',subdomain:'C3',topics:[1],title:'Conflicten en samenwerking',code:'C3 · 11.1',description:'Verklaringen vanuit de vier paradigma’s',open:()=>{c3Topic=1;c3Home()}}
+ {id:'c3',subdomain:'C3',topics:[1],title:'Conflicten en samenwerking',code:'C3 · 11.1',description:'Verklaringen vanuit de vier paradigma’s',open:()=>{c3Topic=1;c3Home()}},
+ {id:'c4-fragiel',subdomain:'C4',topics:[3],title:'Fragiele staten en interventie',code:'C4 · 12.2.2',description:'Sociaalconstructivisme en beeldvorming',open:()=>{c4Topic=3;c4Home()}},
+ {id:'c4-ontwikkeling',subdomain:'C4',topics:[9],title:'Economische ontwikkeling en afhankelijkheid',code:'C4 · 12.6',description:'Evolutionistische en afhankelijkheidstheorieën',open:()=>{c4Topic=9;c4Home()}}
 ];
 function openParadigmContext(id){
  const target=paradigmContextLinks.find(item=>item.id===id);

@@ -7,31 +7,31 @@ const scripts=[...fs.readFileSync(path.join(root,'index.html'),'utf8').matchAll(
 for(const filename of scripts)vm.runInContext(fs.readFileSync(path.join(root,filename),'utf8'),context,{filename});
 const run=code=>vm.runInContext(code,context);
 const result=code=>JSON.parse(run('JSON.stringify('+code+')'));
-assert.equal(run('dbCatalog.entries.size'),701);
-assert.equal(run('new Set(dbCatalog.entries.keys()).size'),701);
-assert.equal(run('[...dbCatalog.entries.values()].filter(e=>e.kind==="research"||e.kind==="domain").length'),478);
+assert.equal(run('dbCatalog.entries.size'),798);
+assert.equal(run('new Set(dbCatalog.entries.keys()).size'),798);
+assert.equal(run('[...dbCatalog.entries.values()].filter(e=>e.kind==="research"||e.kind==="domain").length'),575);
 assert.ok(run('[...dbCatalog.entries.values()].filter(e=>e.kind==="research"||e.kind==="domain").every(e=>activeStudyQuestion(e.q))'));
 assert.ok(run('rqBank.find(q=>q.id==="a32-0-2-0").model.includes("politiek nieuws")'));
 assert.ok(!run('rqBank.find(q=>q.id==="a32-0-2-0").model.includes("buurtverbondenheid")'));
 assert.equal(run('dbCatalog.nodes.get("domain-D").ids.length'),0);
 assert.equal(run('dbCatalog.nodes.get("domain-E").ids.length'),0);
-assert.equal(run('dbCatalog.nodes.get("domain-C4").ids.length'),0);
+assert.equal(run('dbCatalog.nodes.get("domain-C4").ids.length'),97);
 assert.equal(run('dbCatalog.nodes.get("domain-C5").ids.length'),0);
 const allLevels=run('dbLevelNames');
 context.selected=['concepts','paradigms','research','domains'];context.levelSelection=allLevels;
-assert.equal(run('dbAvailable(dbGroups(selected,levelSelection)).length'),701);
+assert.equal(run('dbAvailable(dbGroups(selected,levelSelection)).length'),798);
 for(const distribution of ['equal','random'])for(let i=0;i<20;i++){
  context.distribution=distribution;
- assert.equal(run('dbGenerate(dbGroups(selected,levelSelection),900,distribution).length'),701);
+ assert.equal(run('dbGenerate(dbGroups(selected,levelSelection),900,distribution).length'),798);
  assert.equal(run('new Set(dbGenerate(dbGroups(selected,levelSelection),90,distribution).map(q=>q.id)).size'),90);
 }
 context.selected=['domain-C1','research','paradigms'];
 assert.deepEqual(result('Object.values(dbGenerate(dbGroups(selected,levelSelection),30,"equal").reduce((r,x)=>(r[x.groupId]=(r[x.groupId]||0)+1,r),{})).sort((a,b)=>a-b)'),[10,10,10]);
 context.selected=['domain-B3','par-context-b3','domains'];
-assert.equal(run('dbAvailable(dbGroups(selected,levelSelection)).length'),448);
-assert.equal(run('dbGenerate(dbGroups(selected,levelSelection),1000,"equal").length'),448);
-assert.equal(run('new Set(dbGenerate(dbGroups(selected,levelSelection),1000,"random").map(x=>x.id)).size'),448);
-assert.deepEqual(result('dbChangeGroups(["domain-C"],"domain-C1",false).sort()'),['domain-C2','domain-C3']);
+assert.equal(run('dbAvailable(dbGroups(selected,levelSelection)).length'),545);
+assert.equal(run('dbGenerate(dbGroups(selected,levelSelection),1000,"equal").length'),545);
+assert.equal(run('new Set(dbGenerate(dbGroups(selected,levelSelection),1000,"random").map(x=>x.id)).size'),545);
+assert.deepEqual(result('dbChangeGroups(["domain-C"],"domain-C1",false).sort()'),['domain-C2','domain-C3','domain-C4']);
 assert.deepEqual(result('dbChangeGroups(["domain-C1","domain-C2"],"domain-C",true)'),['domain-C']);
 assert.equal(run('dbGroups(["domain-C"],["Examenniveau"])[0].ids.length'),0);
 assert.ok(run('dbGroups(["research"],["Zelf formuleren"])[0].ids.every(id=>dbCatalog.entries.get(id).originalLevel===2)'));
@@ -61,8 +61,8 @@ for(const v of views){
  if(v.kind==='concept'&&v.originalLevel<2)assert.equal(v.label.split(' · ').length,2,'Conceptnaam mag niet in het vraaglabel staan');
  if(v.kind==='paradigm')assert.equal(v.label.split(' · ').length,2,'Naam paradigma mag het antwoord niet verraden');
 }
-assert.deepEqual(counts,{mc:368,text:27,blanks:32,definition:27,open:247});
+assert.deepEqual(counts,{mc:431,text:27,blanks:32,definition:27,open:281});
 assert.equal(run('quizSummarize({groups:[{id:"g",label:"G"}],questions:[{id:"concept:0-0",groupId:"g"},{id:"concept:1-0",groupId:"g"}],records:{"concept:0-0":{score:{status:"good",points:1,max:1,method:"auto"}},"concept:1-0":{score:{status:"wrong",points:0,max:1,method:"auto"}}}}).levels[1].total'),1);
 assert.ok(run('QuizStore.put("settings",{groups:["domain-C1"]})'));
 assert.equal(run('QuizStore.get("settings",{}).groups[0]'),'domain-C1');
-console.log('PASS: 701 actieve unieke items, bronverwijzingen, alle 5 vraagtypen, niveaus, 2 verdelingen, overlap, tekorten, scoring, open criteria, geschiedenisopslag en vraagmetadata.');
+console.log('PASS: 798 actieve unieke items, bronverwijzingen, alle 5 vraagtypen, niveaus, 2 verdelingen, overlap, tekorten, scoring, open criteria, geschiedenisopslag en vraagmetadata.');
