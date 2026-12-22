@@ -138,7 +138,7 @@ function dbView(entry,seed=''){
  if(entry.kind==='concept'){
   const i=entry.originalLevel,d=q;
   const prompt=i<2?'Welk concept hoort bij deze definitie?':i===2?'Vul de ontbrekende woorden in de definitie van '+d.name+' aan.':'Schrijf de volledige syllabusdefinitie van '+d.name+'.';
-  const view={...base,label:'Kernconcepten · '+entry.level,prompt,source:i<2?(d.i<4?d.def.replace(d.name.toLowerCase(),'_____'):d.def):'',model:d.name+' — '+d.def,explanation:'Dit is de letterlijke definitie uit de syllabus. Vergelijk je antwoord met deze definitie.'};
+  const view={...base,label:'Kernconcepten · '+entry.level,prompt,source:i<2?(d.i<4?d.def.replace(d.name.toLowerCase(),'_____'):d.def):'',model:d.name+' — '+d.def,explanation:'Dit is de letterlijke definitie uit de syllabus. Vergelijk je antwoord met deze definitie.'+(d.name==='Macht'?' '+powerSourceOverviewText():'')};
   if(i===0){const other=dbOrder(data.filter(x=>x.i!==d.i&&(x.i<4)===(d.i<4)).map(x=>({key:String(x.i),text:x.name})),seed+entry.id+'d').slice(0,3);return {...view,options:options([{key:String(d.i),text:d.name},...other]),correct:String(d.i)}}
   if(i===1)return {...view,type:'text',expected:d.name};
   if(i===2)return {...view,type:'blanks',parts:d.raw.split('*'),expected:d.words};

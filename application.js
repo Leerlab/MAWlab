@@ -3,6 +3,25 @@ const applicationEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function applicationUnderlined(text){
  return applicationEscape(text).replace(/\[\[([\s\S]+?)\]\]/g,'<u>$1</u>');
 }
+// De vier soorten machtsbronnen volgens syllabus C2, 10.1 (p. 27).
+const powerSourceCategories=[
+ ['Economische machtsbronnen','Geld, bezit, productiemiddelen of invloed op handelsnetwerken.'],
+ ['Cognitieve machtsbronnen','Waardevolle kennis, deskundigheid en informatie.'],
+ ['Politieke machtsbronnen','Wetten, formele bevoegdheden en (militaire) dwangmiddelen.'],
+ ['Affectieve machtsbronnen','Charisma, enthousiasme en emotionele overtuigingskracht.']
+];
+function powerSourceOverviewText(){
+ return 'De vier soorten machtsbronnen (syllabus C2, 10.1): '+powerSourceCategories.map(([name,meaning])=>name.toLowerCase()+': '+meaning).join(' ')+' Kies alleen de soort(en) die daadwerkelijk uit de bron blijken. Dit is een andere indeling dan de hulpbronnen bij sociale ongelijkheid (C1).';
+}
+function powerSourceOverviewMarkup(){
+ return `<div class="power-source-guide"><p><strong>De vier soorten machtsbronnen (C2, 10.1)</strong></p><dl class="b1-dimensions">${powerSourceCategories.map(([name,meaning])=>`<dt>${applicationEscape(name)}</dt><dd>${applicationEscape(meaning)}</dd>`).join('')}</dl><p>Bij toepassing: kies alleen de soort(en) die uit de bron blijken. Verwar deze indeling niet met de vier soorten hulpbronnen bij sociale ongelijkheid (C1).</p></div>`;
+}
+// Ook gerichte vragen over machtsbronnen buiten de expliciete kernconcepttoepassingen.
+// De C1-indeling van hulpbronnen bij (on)gelijkheid blijft ongewijzigd.
+const extraPowerReviewIds=new Set(['c1-2-2-1','c2-0-2-1','c2-0-2-2','c2-4-2-1','c2-9-2-2','c4-1-2-1','c4-4-2-1','c5-1-2-2','c5-2-1-3']);
+function powerSourceReviewQuestion(q){
+ return q.application?.concepts?.includes('Macht')||q.id.startsWith('c2-1-')||extraPowerReviewIds.has(q.id);
+}
 function applyApplicationSpecs(){
  const banks=[b1Bank,b2Bank,b3Bank,c1Bank,c2Bank,c3Bank,c4Bank,c5Bank];
  for(const q of banks.flat()){
@@ -23,6 +42,13 @@ function applyApplicationSpecs(){
    ];
   }
  }
+ // Geef het overzicht altijd bij de feedback, dus ook na inlevering in toetsmodus.
+ for(const q of banks.flat()){
+  if(activeStudyQuestion(q)&&powerSourceReviewQuestion(q)){
+   q.powerSourceReview=true;
+   q.explanation=q.explanation+' '+powerSourceOverviewText();
+  }
+ }
  // Onderzoeksvragen hebben sinds Taak 02 eigen uitwerkingen in research-data.js.
  // Overschrijf ze hier niet met een ouder voorbeeldantwoord.
 }
@@ -37,7 +63,12 @@ function applicationHelp(q){
   steps=['Begin met een korte uitleg van de betekenis van het begrip, de theorie of het relevante uitgangspunt. Leg bij een vergelijking beide begrippen of perspectieven uit.','Haal concrete gegevens uit de bron aan.','Leg vervolgens uit waarom die gegevens passen bij het begrip of hoe de theorie het verschijnsel verklaart.'];
   if(q.prompt.toLowerCase().includes('hypothese'))steps=['Leg eerst het relevante uitgangspunt van het gevraagde paradigma kort uit.','Formuleer een toetsbare verwachting met de relevante kenmerken of variabelen uit de casus.','Leg uit waarom de verwachting past bij het uitgangspunt.'];
  }
- return `<details class="para-help"><summary>Stappenplan voor je antwoord · ${heading}</summary><ol>${steps.map(s=>`<li>${applicationEscape(s)}</li>`).join('')}</ol></details>`;
+ if(spec?.concepts?.includes('Macht')){
+  const index=steps.findIndex(s=>/wie.*hulpbronnen|welke actor.*hulpbronnen/i.test(s));
+  if(index>=0)steps.splice(index+1,0,'Benoem bij die concrete hulpbron de juiste soort machtsbron: economisch, cognitief, politiek of affectief.');
+  else steps.unshift('Benoem de concrete hulpbron en de juiste soort machtsbron: economisch, cognitief, politiek of affectief.');
+ }
+ return `<details class="para-help"><summary>Stappenplan voor je antwoord · ${heading}</summary><ol>${steps.map(s=>`<li>${applicationEscape(s)}</li>`).join('')}</ol>${q.powerSourceReview?powerSourceOverviewMarkup():''}</details>`;
 }
 function applicationAnswerField(q,prefix){
  const id=prefix+'-answer';
