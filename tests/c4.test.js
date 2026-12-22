@@ -12,7 +12,7 @@ assert.ok(run('c4TopicOrder.every(t=>[1,2].every(l=>c4Bank.some(q=>q.topic===t&&
 assert.equal(run('dbCatalog.nodes.get("domain-C4").ids.length'),97);
 assert.equal(run('dbGroups(["domain-C4"],["Examenniveau"])[0].ids.length'),0);
 assert.equal(run('dbAvailable(dbGroups(["domain-C4","par-context-c4-fragiel","par-context-c4-ontwikkeling"],["Herkennen","Toepassen"])).length'),97);
-run('domainHome("C")');assert.match(html(),/onclick="c4Home\(\)"/);assert.match(html(),/12\.1–12\.6 · 97 oefeningen/);assert.match(html(),/C5 en examenniveau zijn nog in ontwikkeling/);
+run('domainHome("C")');assert.match(html(),/onclick="c4Home\(\)"/);assert.match(html(),/12\.1–12\.6 · 97 oefeningen/);assert.match(html(),/Alle vijf de subdomeinen van C zijn beschikbaar voor herkennen en toepassen/);
 run('c4Home()');assert.match(html(),/C4 – Machtsverhoudingen/);assert.match(html(),/12\.6/);assert.match(html(),/Examenniveau/);assert.match(html(),/syllabus MAW vwo 2027/);
 for(const [id,topic] of [['c4-fragiel',3],['c4-ontwikkeling',9]]){
  ctx.linkId=id;run('paradigmContextLinks.find(x=>x.id===linkId).open()');assert.equal(run('c4Topic'),topic);

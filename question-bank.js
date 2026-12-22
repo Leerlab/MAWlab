@@ -8,7 +8,8 @@ const dbExamModules=[
  {code:'C1',bank:c1Bank,topics:c1Topics,codes:c1Codes,order:c1TopicOrder,levelNames:c1Levels,stats:()=>c1Stats,key:'mawC1_2027'},
  {code:'C2',bank:c2Bank,topics:c2Topics,codes:c2Codes,order:c2TopicOrder,levelNames:c2Levels,stats:()=>c2Stats,key:'mawC2_2027'},
  {code:'C3',bank:c3Bank,topics:c3Topics,codes:c3Codes,order:c3TopicOrder,levelNames:c3Levels,stats:()=>c3Stats,key:'mawC3_2027'},
- {code:'C4',bank:c4Bank,topics:c4Topics,codes:c4Codes,order:c4TopicOrder,levelNames:c4Levels,stats:()=>c4Stats,key:'mawC4_2027'}
+ {code:'C4',bank:c4Bank,topics:c4Topics,codes:c4Codes,order:c4TopicOrder,levelNames:c4Levels,stats:()=>c4Stats,key:'mawC4_2027'},
+ {code:'C5',bank:c5Bank,topics:c5Topics,codes:c5Codes,order:c5TopicOrder,levelNames:c5Levels,stats:()=>c5Stats,key:'mawC5_2027'}
 ];
 const dbResearchModules=[{code:'RQ',title:researchTopics[0],bank:rqBank,topics:rqTopics,levelNames:rqLevels,stats:()=>rqStats,key:'mawResearch2027'}];
 const dbUnique=items=>[...new Set(items)];

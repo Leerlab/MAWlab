@@ -59,5 +59,5 @@ for(let i=0;i<10;i++){
 }
 assert.equal(prompts.size,40);assert.equal(criteria.size,40);
 assert.equal(run('dbGroups(["par-general"],["Vergelijken"])[0].ids.length'),40);
-assert.equal(run('dbCatalog.entries.size'),798);
+assert.equal(run('dbCatalog.entries.size'),887);
 console.log('PASS: 10 uitgebreide casussen, 40 perspectieven, 40 specifieke opdrachten en feedbackcriteria, 40 feedbackmodellen, stabiele ID’s, voortgang, alinea’s en gedeelde vragendatabase; niveau 1–3 aantallen ongewijzigd.');
